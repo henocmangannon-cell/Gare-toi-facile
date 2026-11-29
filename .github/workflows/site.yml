@@ -1,4 +1,4 @@
-name: Préparer le site Gare-Toi (v15)
+name: Préparer le site Gare-Toi (v16)
 
 on:
   workflow_dispatch:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Construire la version 15
+      - name: Construire la version 16
         run: |
           mkdir work && cd work
           cat > build_app.py <<'PY'
@@ -21,28 +21,26 @@ jobs:
           B="https://hidden-leaf-9919.henocmangannon.workers.dev/"
           F=["GUIDE-APPLICATION.txt", "MISE-EN-LIGNE.txt", "assetlinks.json", "icon.svg", "icons/apple-touch-icon.png", "icons/favicon-48.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png", "index.html", "manifest.webmanifest", "politique-confidentialite.html", "screenshots/arabe.png", "screenshots/large.png", "screenshots/recharge.png", "screenshots/recherche.png", "screenshots/villes.png", "sw.js"]
           for f in F:
-              d=urllib.request.urlopen(urllib.request.Request(B+f,headers={"User-Agent":"Mozilla/5.0"})).read()
+              d=urllib.request.urlopen(urllib.request.Request(B+f+"?n=16",headers={"User-Agent":"Mozilla/5.0"})).read()
               os.makedirs(os.path.dirname("app/"+f) or "app",exist_ok=True)
               open("app/"+f,"wb").write(d)
           os.makedirs("app/.well-known",exist_ok=True)
           open("app/.well-known/assetlinks.json","wb").write(open("app/assetlinks.json","rb").read())
           open("app/_redirects","w").write("/.well-known/assetlinks.json /assetlinks.json 200\n")
           a=open("app/index.html",encoding="utf-8").read()
-          BLK="/* ---------- Donn\u00e9es pr\u00e9par\u00e9es chaque semaine (toute la France, servies par Cloudflare) ----------\n   Mettez ici l'adresse de votre projet \u00ab gare-toi-data \u00bb (voir GUIDE-SERVEUR-DONNEES.txt).\n   Vide = l'application interroge directement les serveurs publics (plus lent). */\nconst DATA_URL='https://henocmangannon-cell.github.io/Gare-toi-facile';\nconst CELL=0.25,TILE={};\nasync function tileGet(cat,key){const k=cat+'/'+key;if(k in TILE)return TILE[k];\n  const r=await fetchT(DATA_URL.replace(/\\/+$/,'')+'/t/'+k+'.json',{},8000);\n  if(r.status===404)return TILE[k]=[];\n  if(!r.ok)throw new Error(r.status);\n  return TILE[k]=await r.json()}\nasync function tileFetch(lat,lon,rad,cat){\n  const a=rad/111320,b=rad/(111320*Math.cos(lat*Math.PI/180));\n  const y0=Math.floor((lat-a)/CELL),y1=Math.floor((lat+a)/CELL),x0=Math.floor((lon-b)/CELL),x1=Math.floor((lon+b)/CELL);\n  const keys=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)keys.push(y+'_'+x);\n  if(keys.length>16)throw new Error('zone');\n  const parts=await Promise.all(keys.map(k=>tileGet(cat,k)));\n  const T={n:'node',w:'way',r:'relation'};\n  return [].concat(...parts).filter(e=>Math.abs(e[2]-lat)<=a&&Math.abs(e[3]-lon)<=b).map(e=>({type:T[e[0]]||'node',id:e[1],lat:e[2],lon:e[3],tags:e[4]}))}\n"
-          LINE="  if(DATA_URL){try{return await tileFetch(lat,lon,rad,cat)}catch(e){}}\n"
-          if "DATA_URL" not in a:
-              i=a.index("const EPS=[");a=a[:i]+BLK+a[i:]
-              k="async function overpass(lat,lon,rad,cat){\n";j=a.index(k)+len(k);a=a[:j]+LINE+a[j:]
+          OLD="if(r.ok){const j=await r.json();return j.features||[]}}catch(e){}}\n  throw new Error('net');"
+          NEW="if(r.ok){const j=await r.json();return rankGeo(q,j.features||[])}}catch(e){}}\n  throw new Error('net');\n}\n/* Une ville tap\u00e9e telle quelle (\u00ab Toulouse \u00bb) passe avant une rue du m\u00eame nom pr\u00e8s de la derni\u00e8re recherche. */\nfunction rankGeo(q,fs){const n=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();\n  const nq=n(q),sc=f=>{const p=f.properties||{};const city=n(p.city||p.name),nm=n(p.name);\n    if(p.type==='municipality'&&(nm===nq||city===nq))return 3;if(p.type==='municipality'&&nm.startsWith(nq))return 2;return 0};\n  return fs.map((f,i)=>[sc(f),i,f]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(x=>x[2]);"
+          assert a.count(OLD)==1
+          a=a.replace(OLD,NEW)
           open("app/index.html","w",encoding="utf-8",newline="").write(a)
-          s=open("app/sw.js").read().replace("gare-toi-v14","gare-toi-v15");open("app/sw.js","w",newline="").write(s)
+          s=open("app/sw.js").read();assert "gare-toi-v15" in s;s=s.replace("gare-toi-v15","gare-toi-v16");open("app/sw.js","w",newline="").write(s)
           print("index",hashlib.sha256(a.encode()).hexdigest())
-
           PY
           python3 build_app.py
-          git init -q -b app-v15
+          git init -q -b app-v16
           git config user.name "gare-toi"
           git config user.email "gare-toi"
           git add app
-          git commit -qm "Site v15"
+          git commit -qm "Site v16"
           B64=$(printf 'x-access-token:%s' "${{ github.token }}" | base64 -w0)
-          git -c http.extraheader="AUTHORIZATION: basic $B64" push -f "https://github.com/${{ github.repository }}.git" app-v15
+          git -c http.extraheader="AUTHORIZATION: basic $B64" push -f "https://github.com/${{ github.repository }}.git" app-v16
