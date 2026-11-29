@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gare-Toi Facile</title>
+<meta name="description" content="Parkings gratuits, places PMR, recharge électrique, vélos et trottinettes, transports avec affluence, toilettes, pharmacies, logement étudiant, aide alimentaire et supermarchés, partout en France. En 5 langues.">
+<meta name="theme-color" content="#0b4fa8">
+<meta property="og:title" content="Gare-Toi Facile">
+<meta property="og:description" content="Parkings gratuits, places PMR, bornes de recharge, vélos et trottinettes en libre-service, transports et toilettes publiques, partout en France.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Gare-Toi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clair, rassurant, pratique — une aide au quotidien, pas une brochure.
+   IDEA: le panneau bleu "P" + pictogramme PMR, en guide de poche multilingue.
+   PICTURE: l'outil lui-même — recherche en haut, résultats avec grand badge Gratuit / Payant.
+   COLOUR and TYPE: bleu signalisation #0b4fa8, blanc, accent jaune #ffd23f ; Atkinson Hyperlegible (+ Noto Sans Arabic).
+   LAYOUT: une colonne calme, onglets en bas façon appli, boutons 48px. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fc,#0c1424);--card:light-dark(#fff,#15213a);--ink:light-dark(#0d1b33,#eef3fb);--mute:light-dark(#4a5a75,#a9b6cc);--blue:#0b4fa8;--blue2:light-dark(#dbe8fb,#1c3460);--link:light-dark(#0b4fa8,#8fb8ff);--yel:#ffd23f;--ok:light-dark(#0b7a3e,#5fd394);--okbg:light-dark(#dcf5e6,#123a26);--no:light-dark(#8a4b00,#ffb766);--nobg:light-dark(#fff0d6,#3a2a10);--unk:light-dark(#4a5a75,#a9b6cc);--unkbg:light-dark(#eceff5,#222e47);--line:light-dark(#d5deec,#2a3a58)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs,17px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Atkinson Hyperlegible","Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+[dir=rtl] body{font-family:"Noto Sans Arabic","Atkinson Hyperlegible",system-ui,sans-serif}
+header{background:var(--blue);color:#fff;padding:14px max(5vw,16px) 18px}
+.top{display:flex;align-items:center;gap:12px;max-width:820px;margin:auto;flex-wrap:wrap}
+.logo{width:48px;height:48px;flex:none}
+h1{font-size:1.5rem;line-height:1.05;margin:0}
+header p{margin:2px 0 0;opacity:.92;font-size:.92rem}
+.tools{margin-inline-start:auto;display:flex;gap:8px}
+.hbtn,.hsel{background:#ffffff22;color:#fff;border:2px solid #ffffff66;border-radius:12px;min-height:48px;padding:0 12px;font-weight:700;font-size:1rem;font-family:inherit;cursor:pointer}
+.hsel option{color:#0d1b33}
+main{max-width:820px;margin:auto;padding:18px max(4vw,14px)}
+h2{font-size:1.35rem;line-height:1.1;margin:6px 0 12px}
+.view{display:none}.view.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+input,select,textarea{font:inherit;font-size:max(16px,1rem);color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;width:100%}
+.bar input{flex:1 1 150px;width:auto}#sForm .btn{flex:none}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-height:44px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.muted{color:var(--mute);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 0 var(--line)}
+.row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.card h3{margin:0;font-size:1.12rem;line-height:1.2}
+.addr{color:var(--mute);margin:2px 0 6px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:6px 12px;font-weight:700;white-space:nowrap}
+.free{background:var(--okbg);color:var(--ok)}.pay{background:var(--nobg);color:var(--no)}.unk{background:var(--unkbg);color:var(--unk)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{background:var(--blue2);border-radius:8px;padding:3px 10px;font-size:.88rem}
+ul.l{margin:6px 0 0;padding-inline-start:1.2em}ul.l li{margin-bottom:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:1rem;font-family:inherit;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{border-radius:12px;padding:14px;margin:8px 0 12px;background:var(--unkbg)}
+.msg.err{background:var(--nobg);color:var(--ink)}
+.sugg{list-style:none;margin:-4px 0 10px;padding:0;border:2px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.sugg button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:12px;font:inherit;color:var(--ink);cursor:pointer;min-height:48px}
+.sugg li:last-child button{border:0}
+.sugg button:hover{background:var(--blue2)}
+details.city{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+details.city summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 16px;cursor:pointer;font-weight:700;font-size:1.08rem;min-height:56px}
+details.city>div{padding:0 16px 16px}
+details.city h4{margin:10px 0 2px;font-size:1rem}
+form .f{margin-bottom:12px}label{display:block;font-weight:700;margin-bottom:4px}
+.slot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 48px;gap:6px;margin-bottom:6px}
+.slot button{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1.2rem;cursor:pointer}
+a{color:var(--link)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{background:none;border:0;color:var(--mute);font-weight:700;font-size:.8rem;font-family:inherit;min-height:64px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+nav button svg{width:24px;height:24px;flex:none}
+nav button[aria-current=page]{color:var(--link);box-shadow:inset 0 3px 0 var(--link)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--blue2);padding:5px;border-radius:16px;margin-bottom:12px}
+.seg button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:60px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-weight:700;font-size:.95rem;font-family:inherit;cursor:pointer;padding:6px}
+.seg button svg{width:26px;height:26px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:0 2px 0 #0003}
+.seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vt{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--line);border-radius:12px;overflow:hidden;margin:2px 0 10px}
+.vt button{min-height:44px;padding:0 18px;border:0;background:var(--card);color:var(--ink);font-weight:700;font-size:.95rem;font-family:inherit;cursor:pointer}
+.vt button[aria-pressed=true]{background:var(--blue);color:#fff}
+#map{height:min(62vh,560px);border-radius:16px;border:1px solid var(--line);margin-bottom:12px;background:var(--blue2)}
+.leaflet-popup-content{font:15px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
+.leaflet-popup-content a{font-weight:700}
+.star{min-width:48px;font-size:1.3rem}
+.star[aria-pressed=true]{color:#c98a00;border-color:#c98a00}
+.grp{margin:4px 2px 6px;font-weight:700;font-size:.9rem;color:var(--mute)}
+#cats .seg{margin-bottom:10px}
+.seg4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:420px){.seg4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.crowd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px}
+.gauge{display:inline-grid;grid-template-columns:repeat(3,22px);gap:3px}
+.gauge i{height:12px;border-radius:3px;background:var(--line)}
+.c0 .gauge i:nth-child(-n+1){background:#16a34a}
+.c1 .gauge i:nth-child(-n+2){background:#d97706}
+.c2 .gauge i{background:#dc2626}
+.crowd b{font-size:1rem}.c0 b{color:var(--ok)}.c1 b{color:var(--no)}.c2 b{color:light-dark(#b91c1c,#ff8a8a)}
+.crowd small{color:var(--mute);font-size:.85rem}
+.crowdbox{border-radius:14px;padding:12px 14px;margin:6px 0 12px;background:var(--card);border:1px solid var(--line)}
+.crowdbox .crowd{margin:0}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;vertical-align:-3px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.skel{display:grid;gap:10px}.skel i{display:block;height:14px;border-radius:7px;background:var(--line);opacity:.6}
+.skel i:nth-child(1){width:60%;height:18px}.skel i:nth-child(2){width:35%}.skel i:nth-child(3){width:80%}
+#sForm{position:relative}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sgrid label{font-size:.9rem}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+@media(max-width:480px){.sgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sgrid label:last-child{grid-column:1/-1}}
+#live{margin-bottom:8px}
+#live h3.lh{font-size:1.1rem;margin:4px 0 8px}
+.lv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}
+.lv img,.lv .ph{width:96px;height:96px;border-radius:12px;object-fit:cover;background:var(--blue2)}
+.price{font-size:1.2rem;font-weight:700;white-space:nowrap}
+.okc{color:var(--ok);font-weight:700;font-size:.9rem}
+.src{font-size:.82rem;color:var(--mute);margin-top:14px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){header p{display:none}header{padding-block:10px 12px}.slot{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px}.slot select{grid-column:1/-1}h1{font-size:1.3rem}.tools{margin-inline-start:0;width:100%}.hsel{flex:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" direction="ltr" style="direction:ltr"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="5" y="5" width="54" height="54" rx="10" fill="#0b4fa8"/><text x="13" y="45" font-family="Arial,sans-serif" font-weight="700" font-size="34" fill="#fff">P</text><circle cx="45" cy="21" r="4" fill="#ffd23f"/><path d="M41 27h6l1 9h7l3 9h-4l-2-6h-8l-2-9z" fill="#ffd23f"/><circle cx="41" cy="46" r="7" fill="none" stroke="#ffd23f" stroke-width="3"/></svg>
+    <div><h1>Gare-Toi Facile</h1><p data-i="tagline"></p></div>
+    <div class="tools">
+      <select class="hsel" id="lang" aria-label="Langue / Language">
+        <option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option>
+      </select>
+      <button class="hbtn" id="fsBtn">A+</button>
+      <button class="hbtn" id="instBtn" hidden data-i="install"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="view on" id="v-search">
+    <h2 data-i="searchH"></h2>
+    <div id="cats"><p class="grp" data-i="grpMove"></p><div class="seg" role="group"><button type="button" data-cat="park"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 010 6H9"/></svg><span data-i="catPark"></span></button><button type="button" data-cat="charge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="2"/><path d="M10 7l-3 5h4l-3 5M14 9h3l2 2v6a1.5 1.5 0 01-3 0v-3h-2"/></svg><span data-i="catCharge"></span></button><button type="button" data-cat="bike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M10 8l3 8h-7M14 5h3"/></svg><span data-i="catBike"></span></button><button type="button" data-cat="scoot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 18h7M15 4h3l-2 14"/></svg><span data-i="catScoot"></span></button><button type="button" data-cat="transit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="13.5" r=".8"/><circle cx="15" cy="13.5" r=".8"/></svg><span data-i="catTransit"></span></button><button type="button" data-cat="wc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="4.5" r="1.8"/><circle cx="17" cy="4.5" r="1.8"/><path d="M5 9h4v6H8v6H6v-6H5zM15 9h4l1.5 7h-2v5h-3v-5h-2z"/><path d="M12 3v18"/></svg><span data-i="catWc"></span></button></div><p class="grp" data-i="grpServ"></p><div class="seg" role="group"><button type="button" data-cat="pharma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span data-i="catPharma"></span></button><button type="button" data-cat="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg><span data-i="catStudent"></span></button><button type="button" data-cat="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg><span data-i="catFood"></span></button><button type="button" data-cat="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.5 11h11L21 7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span data-i="catShop"></span></button></div></div>
+    <form class="bar" id="sForm" role="search">
+      <input id="q" type="search" autocomplete="off" data-ph="searchPh">
+      <button class="btn" type="submit" data-i="searchBtn"></button>
+    </form>
+    <ul class="sugg" id="sugg" hidden></ul>
+    <div class="bar">
+      <button class="btn ghost" id="locBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg><span data-i="locBtn"></span></button>
+      <select id="radius" style="width:auto" data-al="radius"><option value="500">500 m</option><option value="1000" selected>1 km</option><option value="2000">2 km</option><option value="5000">5 km</option><option value="10000">10 km</option></select>
+    </div>
+    <div class="bar" role="group" id="filters"></div>
+    <div id="stayBox" hidden></div>
+    <div class="vt" role="group"><button type="button" id="vList" aria-pressed="true" data-i="vList"></button><button type="button" id="vMap" aria-pressed="false" data-i="vMap"></button></div>
+    <div id="status"></div>
+    <div id="mapBox" hidden><div id="map" role="region"></div></div>
+    <div id="results"></div>
+    <p class="muted" id="catNote"></p>
+    <p class="src" data-i="source"></p>
+  </section>
+
+  <section class="view" id="v-cities">
+    <h2 data-i="citiesH"></h2>
+    <p class="muted" id="nowLine"></p>
+    <p data-i="citiesIntro"></p>
+    <div id="cityList"></div>
+    <div class="card"><p style="margin:0" data-i="otherTowns"></p></div>
+  </section>
+
+  <section class="view" id="v-mine">
+    <h2 data-i="favH"></h2>
+    <div id="favList"></div>
+    <h2 data-i="mineH" style="margin-top:22px"></h2>
+    <div id="mineList"></div>
+    <h2 data-i="addH" style="margin-top:22px"></h2>
+    <form id="form" class="card">
+      <div class="f"><label for="n" data-i="fName"></label><input id="n" required></div>
+      <div class="f"><label for="a" data-i="fAddr"></label><input id="a" required></div>
+      <div class="f"><label for="p" data-i="fPmrN"></label><input id="p" type="number" min="0" inputmode="numeric" value="0"></div>
+      <div class="f"><label for="k" data-i="fKind"></label>
+        <select id="k"><option value="always" data-i="kAlways"></option><option value="slots" data-i="kSlots"></option></select></div>
+      <div class="f" id="slotsBox" hidden>
+        <label data-i="fSlots"></label>
+        <div id="slots"></div>
+        <button type="button" class="btn ghost" id="addSlot" data-i="addSlot"></button>
+      </div>
+      <div class="f"><label for="no" data-i="fNotes"></label><textarea id="no" rows="2"></textarea></div>
+      <button class="btn" type="submit" data-i="save"></button>
+    </form>
+    <p class="muted" data-i="localNote"></p>
+  </section>
+
+  <section class="view" id="v-rights">
+    <h2 data-i="rightsH"></h2>
+    <div id="rightsBody"></div>
+    <div class="card">
+      <h3 data-i="moreH"></h3>
+      <div class="acts"><a class="btn ghost" href="https://www.monparcourshandicap.gouv.fr/aides/la-carte-mobilite-inclusion-mention-stationnement" target="_blank" rel="noopener">monparcourshandicap.gouv.fr</a></div>
+    </div>
+    <p class="src"><a href="politique-confidentialite.html" data-i="privacy"></a> · Gare-Toi Facile v1.0</p>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav>
+  <button data-v="search" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-i="navSearch"></span></button>
+  <button data-v="cities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21V9l6-4v16M9 21V3l12 6v12M3 21h18"/></svg><span data-i="navCities"></span></button>
+  <button data-v="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 010 6H9"/></svg><span data-i="navMine"></span></button>
+  <button data-v="rights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-i="navRights"></span></button>
+</nav>
+
+<script>
+{
+/* ---------- Traductions ---------- */
+const T={
+fr:{tagline:"Parkings gratuits et places PMR, partout en France",navSearch:"Chercher",navCities:"Villes",navMine:"Mes parkings",navRights:"Mes droits",
+searchH:"Trouver un parking",searchPh:"Adresse, ville ou code postal",searchBtn:"Chercher",locBtn:"Autour de moi",radius:"Rayon de recherche",fFree:"Gratuit",fPmr:"Places PMR",
+loading:"Recherche en cours…",pickPlace:"Choisissez le bon lieu :",noPlace:"Aucun lieu trouvé. Essayez avec le code postal.",found:"{n} résultat(s) autour de « {p} »",none:"Aucun parking trouvé dans ce rayon. Agrandissez le rayon.",
+errNet:"Impossible de charger les données. Vérifiez votre connexion. Dans l'aperçu Claude, cette recherche est bloquée : elle fonctionne une fois le site en ligne sur votre domaine.",errGeo:"Position indisponible. Autorisez la localisation ou tapez une adresse.",
+source:"Données : OpenStreetMap (© contributeurs OSM) et Base Adresse Nationale. Elles peuvent être incomplètes : fiez-vous toujours aux panneaux.",
+free:"Gratuit",paid:"Payant",unknown:"Tarif non renseigné",pmrSpot:"Place réservée PMR",pmrN:"{n} place(s) PMR",cap:"{n} places",unnamed:"Parking",streetSpot:"Place en voirie",dist:"à {d}",route:"Itinéraire",freeWhen:"Conditions de tarif :",hours:"Horaires :",private:"Réservé aux clients",
+citiesH:"Règles des grandes villes",citiesIntro:"Stationnement dans la rue (voirie). Vérifiez toujours les panneaux sur place.",nowLine:"Nous sommes {d}, il est {h}.",holiday:"jour férié",
+nowFree:"Gratuit pour tous maintenant",nowPaid:"Payant maintenant (gratuit avec CMI-S)",paidLine:"Payant du lundi au samedi : {r}",freeLine:"Gratuit le dimanche, les jours fériés et en dehors de ces horaires.",pmrH:"Avec la carte CMI-S",
+r_card:"La carte bien visible derrière le pare-brise suffit.",r_ticket:"Prenez un ticket PMR gratuit (horodateur ou appli), valable 24 h, et laissez la carte visible.",r_register:"Enregistrez votre plaque auprès de la ville ou prenez un ticket gratuit, sinon risque d'amende (contrôle par caméra).",
+x_aug:"Payant aussi en août.",x_free30:"30 minutes gratuites par jour pour tous.",x_max24:"24 h maximum sur la même place.",x_lyon:"Jusqu'à 48 h avec la carte affichée ; enregistrement des plaques possible pour 5 ans.",x_nantes:"Zone jaune : payant 9h–12h et 14h–19h, gratuite du 14 juillet au 15 août.",x_lille:"Zone verte : payant 9h–12h30 et 14h–19h.",x_nice:"Certaines zones payantes jusqu'à 20h. Un court temps gratuit par jour avec un « ticket gratuité ».",x_paris:"Jours fériés : gratuit seulement si l'horodateur a un point jaune.",x_mtp:"Places « très courte durée » gratuites 30 minutes.",x_ouvrage:"Les parkings souterrains restent payants, même avec la carte.",x_pied:"Aires piétonnes : 2 h maximum avec la carte.",
+otherTowns:"Autre commune, Corse ou outre-mer ? La loi est la même partout en France : stationnement gratuit sur la voirie avec la CMI-S. Seuls les horaires payants changent selon la mairie. Utilisez l'onglet « Chercher » pour trouver les parkings près de vous.",
+mineH:"Mes parkings",mineEmpty:"Aucun parking enregistré. Ajoutez ceux que vous connaissez ci-dessous.",addH:"Ajouter un parking",fName:"Nom du parking",fAddr:"Adresse",fPmrN:"Nombre de places PMR",fKind:"Gratuité",kAlways:"Toujours gratuit",kSlots:"Gratuit à certains horaires",fSlots:"Horaires gratuits",addSlot:"+ Ajouter un créneau",fNotes:"Remarques (accès, ascenseur, hauteur…)",save:"Enregistrer",localNote:"Ces parkings sont gardés sur cet appareil.",saved:"Parking ajouté",del:"Supprimer",deleted:"Parking supprimé",needSlot:"Ajoutez au moins un créneau",allDay:"toute la journée",fromTo:"de {f} à {t}",always:"Gratuit 24 h/24, 7 j/7",
+d_all:"Tous les jours",d_monfri:"Du lundi au vendredi",d_monsat:"Du lundi au samedi",d_sat:"Le samedi",d_sun:"Le dimanche",d_we:"Le week-end",
+rightsH:"Vos droits (toute la France)",moreH:"En savoir plus",
+rights:[["La carte CMI « stationnement »",["Stationnement gratuit et sans limite de durée sur toutes les places publiques de la rue, réservées PMR ou non.","Valable aussi pour la personne qui vous conduit.","Une mairie peut fixer une durée maximale, mais jamais moins de 12 heures.","La carte doit être bien visible derrière le pare-brise."]],["Comment l'obtenir ?",["Demande auprès de la MDPH de votre département.","La carte est gratuite ; seul un duplicata est payant."]],["Installer l'application",["iPhone : bouton Partager → « Sur l'écran d'accueil ».","Android : menu ⋮ → « Installer l'application »."]]]},
+en:{tagline:"Free parking and disabled bays, everywhere in France",navSearch:"Search",navCities:"Cities",navMine:"My spots",navRights:"My rights",
+searchH:"Find a car park",searchPh:"Address, town or postcode",searchBtn:"Search",locBtn:"Near me",radius:"Search radius",fFree:"Free",fPmr:"Disabled bays",
+loading:"Searching…",pickPlace:"Choose the right place:",noPlace:"No place found. Try the postcode.",found:"{n} result(s) around “{p}”",none:"No car park found in this radius. Try a larger one.",
+errNet:"Could not load data. Check your connection. In the Claude preview this search is blocked: it works once the site is online on your domain.",errGeo:"Location unavailable. Allow location access or type an address.",
+source:"Data: OpenStreetMap (© OSM contributors) and the French National Address Base. It may be incomplete: always check the signs.",
+free:"Free",paid:"Paid",unknown:"Price not listed",pmrSpot:"Disabled bay",pmrN:"{n} disabled bay(s)",cap:"{n} spaces",unnamed:"Car park",streetSpot:"On-street bay",dist:"{d} away",route:"Directions",freeWhen:"Fee conditions:",hours:"Opening hours:",private:"Customers only",
+citiesH:"Rules in major cities",citiesIntro:"On-street parking. Always check the signs on site.",nowLine:"It is {d}, {h}.",holiday:"public holiday",
+nowFree:"Free for everyone now",nowPaid:"Paid now (free with a CMI-S card)",paidLine:"Paid Monday to Saturday: {r}",freeLine:"Free on Sundays, public holidays and outside these hours.",pmrH:"With a CMI-S card",
+r_card:"Just display the card clearly behind the windscreen.",r_ticket:"Take a free disabled-parking ticket (meter or app), valid 24 h, and keep the card visible.",r_register:"Register your number plate with the city or take a free ticket, otherwise you risk a fine (camera checks).",
+x_aug:"Also paid in August.",x_free30:"30 free minutes per day for everyone.",x_max24:"24 h maximum in the same bay.",x_lyon:"Up to 48 h with the card displayed; plates can be registered for 5 years.",x_nantes:"Yellow zone: paid 9–12 and 14–19, free from 14 July to 15 August.",x_lille:"Green zone: paid 9–12:30 and 14–19.",x_nice:"Some zones are paid until 20:00. A short free period each day with a free ticket.",x_paris:"Public holidays: free only if the meter shows a yellow dot.",x_mtp:"Very-short-stay bays free for 30 minutes.",x_ouvrage:"Underground car parks stay paid, even with the card.",x_pied:"Pedestrian areas: 2 h maximum with the card.",
+otherTowns:"Another town, Corsica or overseas France? The law is the same everywhere in France: free on-street parking with a CMI-S card. Only the paid hours vary by town. Use the “Search” tab to find car parks near you.",
+mineH:"My spots",mineEmpty:"No saved car park yet. Add the ones you know below.",addH:"Add a car park",fName:"Car park name",fAddr:"Address",fPmrN:"Number of disabled bays",fKind:"Free parking",kAlways:"Always free",kSlots:"Free at certain times",fSlots:"Free hours",addSlot:"+ Add a time slot",fNotes:"Notes (access, lift, height…)",save:"Save",localNote:"These car parks are kept on this device.",saved:"Car park added",del:"Delete",deleted:"Car park deleted",needSlot:"Add at least one time slot",allDay:"all day",fromTo:"from {f} to {t}",always:"Free 24/7",
+d_all:"Every day",d_monfri:"Monday to Friday",d_monsat:"Monday to Saturday",d_sat:"Saturday",d_sun:"Sunday",d_we:"Weekend",
+rightsH:"Your rights (all of France)",moreH:"Learn more",
+rights:[["The CMI “parking” card",["Free parking with no time limit in every public on-street space, disabled bay or not.","Also valid for the person driving you.","A town may set a maximum stay, but never less than 12 hours.","The card must be clearly visible behind the windscreen."]],["How to get it?",["Apply to the MDPH (disability office) of your département.","The card is free; only a replacement costs money."]],["Install the app",["iPhone: Share button → “Add to Home Screen”.","Android: ⋮ menu → “Install app”."]]]},
+es:{tagline:"Aparcamientos gratuitos y plazas PMR en toda Francia",navSearch:"Buscar",navCities:"Ciudades",navMine:"Mis plazas",navRights:"Mis derechos",
+searchH:"Encontrar aparcamiento",searchPh:"Dirección, ciudad o código postal",searchBtn:"Buscar",locBtn:"Cerca de mí",radius:"Radio de búsqueda",fFree:"Gratis",fPmr:"Plazas PMR",
+loading:"Buscando…",pickPlace:"Elija el lugar correcto:",noPlace:"No se encontró ningún lugar. Pruebe con el código postal.",found:"{n} resultado(s) cerca de «{p}»",none:"No hay aparcamientos en este radio. Amplíelo.",
+errNet:"No se pudieron cargar los datos. Compruebe su conexión. En la vista previa de Claude esta búsqueda está bloqueada: funciona cuando el sitio está en línea en su dominio.",errGeo:"Ubicación no disponible. Permita la localización o escriba una dirección.",
+source:"Datos: OpenStreetMap (© colaboradores de OSM) y Base Nacional de Direcciones. Pueden estar incompletos: respete siempre las señales.",
+free:"Gratis",paid:"De pago",unknown:"Tarifa no indicada",pmrSpot:"Plaza reservada PMR",pmrN:"{n} plaza(s) PMR",cap:"{n} plazas",unnamed:"Aparcamiento",streetSpot:"Plaza en la calle",dist:"a {d}",route:"Cómo llegar",freeWhen:"Condiciones de tarifa:",hours:"Horario:",private:"Solo clientes",
+citiesH:"Normas en las grandes ciudades",citiesIntro:"Aparcamiento en la calle. Compruebe siempre las señales.",nowLine:"Hoy es {d}, son las {h}.",holiday:"festivo",
+nowFree:"Gratis para todos ahora",nowPaid:"De pago ahora (gratis con CMI-S)",paidLine:"De pago de lunes a sábado: {r}",freeLine:"Gratis los domingos, festivos y fuera de este horario.",pmrH:"Con la tarjeta CMI-S",
+r_card:"Basta con la tarjeta bien visible tras el parabrisas.",r_ticket:"Saque un tique PMR gratuito (parquímetro o app), válido 24 h, y deje la tarjeta visible.",r_register:"Registre su matrícula en el ayuntamiento o saque un tique gratuito; si no, riesgo de multa (control por cámara).",
+x_aug:"También de pago en agosto.",x_free30:"30 minutos gratis al día para todos.",x_max24:"24 h como máximo en la misma plaza.",x_lyon:"Hasta 48 h con la tarjeta visible; registro de matrículas posible durante 5 años.",x_nantes:"Zona amarilla: de pago 9–12 h y 14–19 h, gratis del 14 de julio al 15 de agosto.",x_lille:"Zona verde: de pago 9–12:30 h y 14–19 h.",x_nice:"Algunas zonas de pago hasta las 20 h. Un breve tiempo gratis al día con tique gratuito.",x_paris:"Festivos: gratis solo si el parquímetro tiene un punto amarillo.",x_mtp:"Plazas de muy corta duración gratis 30 minutos.",x_ouvrage:"Los aparcamientos subterráneos siguen siendo de pago, incluso con la tarjeta.",x_pied:"Zonas peatonales: 2 h como máximo con la tarjeta.",
+otherTowns:"¿Otro municipio, Córcega o ultramar? La ley es la misma en toda Francia: aparcamiento gratuito en la calle con la CMI-S. Solo cambian los horarios de pago. Use la pestaña «Buscar» para encontrar aparcamientos cerca.",
+mineH:"Mis plazas",mineEmpty:"Ningún aparcamiento guardado. Añada los que conozca abajo.",addH:"Añadir un aparcamiento",fName:"Nombre",fAddr:"Dirección",fPmrN:"Número de plazas PMR",fKind:"Gratuidad",kAlways:"Siempre gratis",kSlots:"Gratis en ciertos horarios",fSlots:"Horarios gratuitos",addSlot:"+ Añadir franja",fNotes:"Notas (acceso, ascensor, altura…)",save:"Guardar",localNote:"Estos aparcamientos se guardan en este dispositivo.",saved:"Aparcamiento añadido",del:"Eliminar",deleted:"Aparcamiento eliminado",needSlot:"Añada al menos una franja",allDay:"todo el día",fromTo:"de {f} a {t}",always:"Gratis 24 h, 7 días",
+d_all:"Todos los días",d_monfri:"De lunes a viernes",d_monsat:"De lunes a sábado",d_sat:"El sábado",d_sun:"El domingo",d_we:"El fin de semana",
+rightsH:"Sus derechos (toda Francia)",moreH:"Más información",
+rights:[["La tarjeta CMI «estacionamiento»",["Aparcamiento gratuito y sin límite de tiempo en todas las plazas públicas de la calle, reservadas o no.","También vale para quien le lleva en coche.","Un ayuntamiento puede fijar una duración máxima, pero nunca inferior a 12 horas.","La tarjeta debe verse bien tras el parabrisas."]],["¿Cómo obtenerla?",["Solicitud ante la MDPH de su departamento.","La tarjeta es gratuita; solo el duplicado es de pago."]],["Instalar la aplicación",["iPhone: botón Compartir → «Añadir a pantalla de inicio».","Android: menú ⋮ → «Instalar aplicación»."]]]},
+pt:{tagline:"Estacionamento gratuito e lugares PMR em toda a França",navSearch:"Procurar",navCities:"Cidades",navMine:"Os meus",navRights:"Direitos",
+searchH:"Encontrar estacionamento",searchPh:"Morada, cidade ou código postal",searchBtn:"Procurar",locBtn:"Perto de mim",radius:"Raio de pesquisa",fFree:"Gratuito",fPmr:"Lugares PMR",
+loading:"A procurar…",pickPlace:"Escolha o local certo:",noPlace:"Nenhum local encontrado. Tente o código postal.",found:"{n} resultado(s) perto de «{p}»",none:"Nenhum parque neste raio. Aumente o raio.",
+errNet:"Não foi possível carregar os dados. Verifique a ligação. Na pré-visualização do Claude esta pesquisa está bloqueada: funciona quando o site estiver online no seu domínio.",errGeo:"Localização indisponível. Autorize a localização ou escreva uma morada.",
+source:"Dados: OpenStreetMap (© colaboradores OSM) e Base Nacional de Moradas. Podem estar incompletos: respeite sempre a sinalização.",
+free:"Gratuito",paid:"Pago",unknown:"Tarifa não indicada",pmrSpot:"Lugar reservado PMR",pmrN:"{n} lugar(es) PMR",cap:"{n} lugares",unnamed:"Parque",streetSpot:"Lugar na rua",dist:"a {d}",route:"Itinerário",freeWhen:"Condições de tarifa:",hours:"Horário:",private:"Só clientes",
+citiesH:"Regras nas grandes cidades",citiesIntro:"Estacionamento na rua. Verifique sempre a sinalização.",nowLine:"Hoje é {d}, são {h}.",holiday:"feriado",
+nowFree:"Gratuito para todos agora",nowPaid:"Pago agora (gratuito com CMI-S)",paidLine:"Pago de segunda a sábado: {r}",freeLine:"Gratuito aos domingos, feriados e fora deste horário.",pmrH:"Com o cartão CMI-S",
+r_card:"Basta o cartão bem visível atrás do para-brisas.",r_ticket:"Tire um talão PMR gratuito (parquímetro ou app), válido 24 h, e deixe o cartão visível.",r_register:"Registe a matrícula na câmara ou tire um talão gratuito; caso contrário, risco de multa (controlo por câmara).",
+x_aug:"Também pago em agosto.",x_free30:"30 minutos grátis por dia para todos.",x_max24:"Máximo 24 h no mesmo lugar.",x_lyon:"Até 48 h com o cartão visível; registo de matrículas possível por 5 anos.",x_nantes:"Zona amarela: pago 9–12 h e 14–19 h, gratuita de 14 de julho a 15 de agosto.",x_lille:"Zona verde: pago 9–12h30 e 14–19 h.",x_nice:"Algumas zonas pagas até às 20 h. Um curto tempo gratuito por dia com talão gratuito.",x_paris:"Feriados: gratuito só se o parquímetro tiver um ponto amarelo.",x_mtp:"Lugares de muito curta duração gratuitos 30 minutos.",x_ouvrage:"Os parques subterrâneos continuam pagos, mesmo com o cartão.",x_pied:"Zonas pedonais: máximo 2 h com o cartão.",
+otherTowns:"Outra localidade, Córsega ou ultramar? A lei é a mesma em toda a França: estacionamento gratuito na rua com o CMI-S. Só os horários pagos mudam. Use o separador «Procurar» para encontrar parques perto de si.",
+mineH:"Os meus parques",mineEmpty:"Nenhum parque guardado. Adicione os que conhece abaixo.",addH:"Adicionar um parque",fName:"Nome",fAddr:"Morada",fPmrN:"Número de lugares PMR",fKind:"Gratuitidade",kAlways:"Sempre gratuito",kSlots:"Gratuito em certos horários",fSlots:"Horários gratuitos",addSlot:"+ Adicionar horário",fNotes:"Notas (acesso, elevador, altura…)",save:"Guardar",localNote:"Estes parques ficam guardados neste aparelho.",saved:"Parque adicionado",del:"Apagar",deleted:"Parque apagado",needSlot:"Adicione pelo menos um horário",allDay:"todo o dia",fromTo:"das {f} às {t}",always:"Gratuito 24 h, 7 dias",
+d_all:"Todos os dias",d_monfri:"De segunda a sexta",d_monsat:"De segunda a sábado",d_sat:"Ao sábado",d_sun:"Ao domingo",d_we:"Ao fim de semana",
+rightsH:"Os seus direitos (toda a França)",moreH:"Saber mais",
+rights:[["O cartão CMI «estacionamento»",["Estacionamento gratuito e sem limite de tempo em todos os lugares públicos da rua, reservados ou não.","Também vale para quem o conduz.","Uma câmara pode fixar uma duração máxima, mas nunca inferior a 12 horas.","O cartão deve estar bem visível atrás do para-brisas."]],["Como obtê-lo?",["Pedido à MDPH do seu departamento.","O cartão é gratuito; só a segunda via é paga."]],["Instalar a aplicação",["iPhone: botão Partilhar → «Adicionar ao ecrã principal».","Android: menu ⋮ → «Instalar aplicação»."]]]},
+ar:{tagline:"مواقف مجانية وأماكن لذوي الإعاقة في كل فرنسا",navSearch:"بحث",navCities:"المدن",navMine:"مواقفي",navRights:"حقوقي",
+searchH:"البحث عن موقف",searchPh:"العنوان أو المدينة أو الرمز البريدي",searchBtn:"بحث",locBtn:"بالقرب مني",radius:"نطاق البحث",fFree:"مجاني",fPmr:"أماكن ذوي الإعاقة",
+loading:"جارٍ البحث…",pickPlace:"اختر المكان الصحيح:",noPlace:"لم يُعثر على أي مكان. جرّب الرمز البريدي.",found:"{n} نتيجة حول «{p}»",none:"لا توجد مواقف في هذا النطاق. وسّع النطاق.",
+errNet:"تعذّر تحميل البيانات. تحقق من الاتصال. في معاينة Claude هذا البحث محظور، ويعمل عند نشر الموقع على نطاقك.",errGeo:"الموقع غير متاح. اسمح بتحديد الموقع أو اكتب عنوانًا.",
+source:"البيانات: OpenStreetMap (© مساهمو OSM) وقاعدة العناوين الوطنية. قد تكون ناقصة: اتبع دائمًا اللافتات.",
+free:"مجاني",paid:"مدفوع",unknown:"السعر غير محدد",pmrSpot:"مكان مخصص لذوي الإعاقة",pmrN:"{n} مكان لذوي الإعاقة",cap:"{n} مكان",unnamed:"موقف",streetSpot:"مكان في الشارع",dist:"على بعد {d}",route:"الاتجاهات",freeWhen:"شروط التسعير:",hours:"الأوقات:",private:"للزبائن فقط",
+citiesH:"القواعد في المدن الكبرى",citiesIntro:"الوقوف في الشارع. تحقق دائمًا من اللافتات في المكان.",nowLine:"اليوم {d}، الساعة {h}.",holiday:"عطلة رسمية",
+nowFree:"مجاني للجميع الآن",nowPaid:"مدفوع الآن (مجاني مع بطاقة CMI-S)",paidLine:"مدفوع من الاثنين إلى السبت: {r}",freeLine:"مجاني يوم الأحد والعطل الرسمية وخارج هذه الأوقات.",pmrH:"مع بطاقة CMI-S",
+r_card:"يكفي وضع البطاقة بشكل واضح خلف الزجاج الأمامي.",r_ticket:"خذ تذكرة مجانية لذوي الإعاقة (من العداد أو التطبيق) صالحة 24 ساعة، واترك البطاقة ظاهرة.",r_register:"سجّل لوحة سيارتك لدى البلدية أو خذ تذكرة مجانية، وإلا قد تتعرض لغرامة (مراقبة بالكاميرا).",
+x_aug:"مدفوع أيضًا في شهر أغسطس.",x_free30:"30 دقيقة مجانية يوميًا للجميع.",x_max24:"24 ساعة كحد أقصى في نفس المكان.",x_lyon:"حتى 48 ساعة مع البطاقة ظاهرة؛ ويمكن تسجيل اللوحات لمدة 5 سنوات.",x_nantes:"المنطقة الصفراء: مدفوعة 9–12 و14–19، ومجانية من 14 يوليو إلى 15 أغسطس.",x_lille:"المنطقة الخضراء: مدفوعة 9–12:30 و14–19.",x_nice:"بعض المناطق مدفوعة حتى الساعة 20. وقت قصير مجاني يوميًا بتذكرة مجانية.",x_paris:"العطل الرسمية: مجاني فقط إذا كان على العداد نقطة صفراء.",x_mtp:"أماكن الوقوف القصير جدًا مجانية لمدة 30 دقيقة.",x_ouvrage:"المواقف تحت الأرض تبقى مدفوعة حتى مع البطاقة.",x_pied:"مناطق المشاة: ساعتان كحد أقصى مع البطاقة.",
+otherTowns:"بلدية أخرى أو كورسيكا أو أقاليم ما وراء البحار؟ القانون نفسه في كل فرنسا: الوقوف مجاني في الشارع مع بطاقة CMI-S. تختلف فقط الأوقات المدفوعة حسب البلدية. استخدم تبويب «بحث» للعثور على مواقف قريبة.",
+mineH:"مواقفي",mineEmpty:"لا توجد مواقف محفوظة. أضف ما تعرفه أدناه.",addH:"إضافة موقف",fName:"اسم الموقف",fAddr:"العنوان",fPmrN:"عدد أماكن ذوي الإعاقة",fKind:"المجانية",kAlways:"مجاني دائمًا",kSlots:"مجاني في أوقات معينة",fSlots:"الأوقات المجانية",addSlot:"+ إضافة فترة",fNotes:"ملاحظات (الدخول، المصعد، الارتفاع…)",save:"حفظ",localNote:"تُحفظ هذه المواقف على هذا الجهاز.",saved:"تمت إضافة الموقف",del:"حذف",deleted:"تم حذف الموقف",needSlot:"أضف فترة واحدة على الأقل",allDay:"طوال اليوم",fromTo:"من {f} إلى {t}",always:"مجاني على مدار الساعة",
+d_all:"كل يوم",d_monfri:"من الاثنين إلى الجمعة",d_monsat:"من الاثنين إلى السبت",d_sat:"يوم السبت",d_sun:"يوم الأحد",d_we:"عطلة نهاية الأسبوع",
+rightsH:"حقوقك (في كل فرنسا)",moreH:"لمعرفة المزيد",
+rights:[["بطاقة CMI «الوقوف»",["وقوف مجاني ودون حد زمني في جميع الأماكن العامة في الشارع، مخصصة أو غير مخصصة.","صالحة أيضًا لمن يقودك.","يمكن للبلدية تحديد مدة قصوى، لكن لا تقل أبدًا عن 12 ساعة.","يجب أن تكون البطاقة ظاهرة خلف الزجاج الأمامي."]],["كيف تحصل عليها؟",["قدّم الطلب لدى MDPH في مقاطعتك.","البطاقة مجانية؛ النسخة البديلة فقط مدفوعة."]],["تثبيت التطبيق",["آيفون: زر المشاركة ← «إضافة إلى الشاشة الرئيسية».","أندرويد: القائمة ⋮ ← «تثبيت التطبيق»."]]]}
+};
+
+
+const T2={
+fr:{tagline:"Parkings, vélos et toilettes accessibles, partout en France",searchH:"Que cherchez-vous ?",catPark:"Parkings",catBike:"Vélos",catWc:"Toilettes",f_free:"Gratuit",f_pmr:"Places PMR",f_rental:"Vélos en libre-service",f_bpark:"Garer son vélo",f_wheel:"Accessible fauteuil",none:"Rien trouvé dans ce rayon. Agrandissez le rayon.",bikeRental:"Station de vélos en libre-service",bikePark:"Stationnement vélo",wcName:"Toilettes publiques",bikeCap:"{n} emplacements",wheelYes:"Accessible en fauteuil",wheelLim:"Accès partiel en fauteuil",wheelNo:"Non accessible en fauteuil",changing:"Table à langer",covered:"Abrité"},
+en:{tagline:"Accessible parking, bikes and toilets, everywhere in France",searchH:"What are you looking for?",catPark:"Parking",catBike:"Bikes",catWc:"Toilets",f_free:"Free",f_pmr:"Disabled bays",f_rental:"Bike sharing",f_bpark:"Bike parking",f_wheel:"Wheelchair accessible",none:"Nothing found in this radius. Try a larger one.",bikeRental:"Bike-sharing station",bikePark:"Bike parking",wcName:"Public toilets",bikeCap:"{n} spaces",wheelYes:"Wheelchair accessible",wheelLim:"Partly wheelchair accessible",wheelNo:"Not wheelchair accessible",changing:"Baby changing table",covered:"Covered"},
+es:{tagline:"Aparcamientos, bicis y aseos accesibles en toda Francia",searchH:"¿Qué busca?",catPark:"Aparcar",catBike:"Bicis",catWc:"Aseos",f_free:"Gratis",f_pmr:"Plazas PMR",f_rental:"Bici compartida",f_bpark:"Aparcar la bici",f_wheel:"Accesible en silla",none:"Nada en este radio. Amplíelo.",bikeRental:"Estación de bici compartida",bikePark:"Aparcabicis",wcName:"Aseos públicos",bikeCap:"{n} plazas",wheelYes:"Accesible en silla de ruedas",wheelLim:"Acceso parcial en silla",wheelNo:"No accesible en silla",changing:"Cambiador de bebé",covered:"Cubierto"},
+pt:{tagline:"Estacionamento, bicicletas e casas de banho acessíveis em toda a França",searchH:"O que procura?",catPark:"Estacionar",catBike:"Bicicletas",catWc:"WC",f_free:"Gratuito",f_pmr:"Lugares PMR",f_rental:"Bicicletas partilhadas",f_bpark:"Estacionar bicicleta",f_wheel:"Acessível em cadeira",none:"Nada neste raio. Aumente o raio.",bikeRental:"Estação de bicicletas partilhadas",bikePark:"Estacionamento de bicicletas",wcName:"Casas de banho públicas",bikeCap:"{n} lugares",wheelYes:"Acessível em cadeira de rodas",wheelLim:"Acesso parcial em cadeira",wheelNo:"Não acessível em cadeira",changing:"Fraldário",covered:"Coberto"},
+ar:{tagline:"مواقف ودراجات ومراحيض مهيّأة في كل فرنسا",searchH:"عمّ تبحث؟",catPark:"مواقف",catBike:"دراجات",catWc:"مراحيض",f_free:"مجاني",f_pmr:"أماكن ذوي الإعاقة",f_rental:"دراجات للمشاركة",f_bpark:"ركن الدراجة",f_wheel:"مهيّأ للكرسي المتحرك",none:"لم يُعثر على شيء في هذا النطاق. وسّع النطاق.",bikeRental:"محطة دراجات للمشاركة",bikePark:"موقف دراجات",wcName:"مراحيض عامة",bikeCap:"{n} مكان",wheelYes:"مهيّأ للكرسي المتحرك",wheelLim:"مهيّأ جزئيًا للكرسي المتحرك",wheelNo:"غير مهيّأ للكرسي المتحرك",changing:"طاولة لتغيير الحفاض",covered:"مسقوف"}};
+for(const l in T2)Object.assign(T[l],T2[l]);
+
+
+const T3={
+fr:{tagline:"Se garer, recharger, rouler, prendre le bus ou trouver des toilettes, partout en France",catCharge:"Recharge",catScoot:"Trottinettes",catTransit:"Transports",catPark:"Parkings",
+f_fast:"Recharge rapide",f_rail:"Gares, métro, tram",f_rental:"Vélos en libre-service",f_bpark:"Parkings vélo",chargeName:"Borne de recharge",sockets:"Prises :",power:"jusqu'à {n} kW",points:"{n} points de charge",
+scootRent:"Station de trottinettes",scootPark:"Stationnement trottinettes",scootNote:"Les trottinettes en libre-service sans station (Lime, Dott, Voi…) se réservent dans l'appli de l'opérateur. Ici : les stations et zones de stationnement officielles.",
+tr_train:"Gare",tr_metro:"Métro",tr_tram:"Tram",tr_bus:"Arrêt de bus",lines:"Lignes :",vList:"Liste",vMap:"Carte",fav:"Ajouter aux favoris",favAdd:"Ajouté aux favoris",favDel:"Retiré des favoris",favH:"Mes favoris",favEmpty:"Touchez ☆ sur un lieu pour le retrouver ici.",
+share:"Partager",copied:"Lien copié",install:"Installer",errMap:"La carte n'a pas pu se charger. Vérifiez votre connexion.",navMine:"Mes lieux",mineH:"Mes parkings ajoutés"},
+en:{tagline:"Park, charge, ride, take the bus or find toilets, everywhere in France",catCharge:"EV charging",catScoot:"Scooters",catTransit:"Transport",catPark:"Parking",
+f_fast:"Fast charging",f_rail:"Train, metro, tram",f_rental:"Bike sharing",f_bpark:"Bike parking",chargeName:"Charging station",sockets:"Sockets:",power:"up to {n} kW",points:"{n} charging points",
+scootRent:"E-scooter station",scootPark:"E-scooter parking",scootNote:"Dockless shared e-scooters (Lime, Dott, Voi…) are booked in the operator's app. Shown here: official stations and parking zones.",
+tr_train:"Train station",tr_metro:"Metro",tr_tram:"Tram",tr_bus:"Bus stop",lines:"Lines:",vList:"List",vMap:"Map",fav:"Add to favourites",favAdd:"Added to favourites",favDel:"Removed from favourites",favH:"My favourites",favEmpty:"Tap ☆ on a place to find it here.",
+share:"Share",copied:"Link copied",install:"Install",errMap:"The map could not load. Check your connection.",navMine:"My places",mineH:"Car parks I added"},
+es:{tagline:"Aparcar, recargar, rodar, tomar el bus o encontrar aseos en toda Francia",catCharge:"Recarga",catScoot:"Patinetes",catTransit:"Transporte",catPark:"Aparcar",
+f_fast:"Carga rápida",f_rail:"Tren, metro, tranvía",f_rental:"Bici compartida",f_bpark:"Aparcabicis",chargeName:"Punto de recarga",sockets:"Conectores:",power:"hasta {n} kW",points:"{n} puntos de carga",
+scootRent:"Estación de patinetes",scootPark:"Aparcamiento de patinetes",scootNote:"Los patinetes compartidos sin estación (Lime, Dott, Voi…) se reservan en la app del operador. Aquí: estaciones y zonas oficiales.",
+tr_train:"Estación de tren",tr_metro:"Metro",tr_tram:"Tranvía",tr_bus:"Parada de autobús",lines:"Líneas:",vList:"Lista",vMap:"Mapa",fav:"Añadir a favoritos",favAdd:"Añadido a favoritos",favDel:"Quitado de favoritos",favH:"Mis favoritos",favEmpty:"Toque ☆ en un lugar para encontrarlo aquí.",
+share:"Compartir",copied:"Enlace copiado",install:"Instalar",errMap:"No se pudo cargar el mapa. Compruebe su conexión.",navMine:"Mis lugares",mineH:"Aparcamientos añadidos"},
+pt:{tagline:"Estacionar, carregar, circular, apanhar o autocarro ou encontrar WC em toda a França",catCharge:"Carregamento",catScoot:"Trotinetes",catTransit:"Transportes",catPark:"Estacionar",
+f_fast:"Carregamento rápido",f_rail:"Comboio, metro, elétrico",f_rental:"Bicicletas partilhadas",f_bpark:"Estacionar bicicleta",chargeName:"Posto de carregamento",sockets:"Tomadas:",power:"até {n} kW",points:"{n} pontos de carga",
+scootRent:"Estação de trotinetes",scootPark:"Estacionamento de trotinetes",scootNote:"As trotinetes partilhadas sem estação (Lime, Dott, Voi…) reservam-se na app do operador. Aqui: estações e zonas oficiais.",
+tr_train:"Estação de comboio",tr_metro:"Metro",tr_tram:"Elétrico",tr_bus:"Paragem de autocarro",lines:"Linhas:",vList:"Lista",vMap:"Mapa",fav:"Adicionar aos favoritos",favAdd:"Adicionado aos favoritos",favDel:"Removido dos favoritos",favH:"Os meus favoritos",favEmpty:"Toque em ☆ num local para o encontrar aqui.",
+share:"Partilhar",copied:"Link copiado",install:"Instalar",errMap:"Não foi possível carregar o mapa. Verifique a ligação.",navMine:"Os meus locais",mineH:"Parques que adicionei"},
+ar:{tagline:"اركن، اشحن، تنقّل، استقل الحافلة أو جد مراحيض، في كل فرنسا",catCharge:"شحن كهربائي",catScoot:"سكوتر",catTransit:"نقل عام",catPark:"مواقف",
+f_fast:"شحن سريع",f_rail:"قطار، مترو، ترام",f_rental:"دراجات للمشاركة",f_bpark:"مواقف دراجات",chargeName:"محطة شحن",sockets:"المقابس:",power:"حتى {n} كيلوواط",points:"{n} نقطة شحن",
+scootRent:"محطة سكوتر",scootPark:"موقف سكوتر",scootNote:"السكوترات المشتركة دون محطة (Lime وDott وVoi…) تُحجز من تطبيق المشغّل. هنا: المحطات والمناطق الرسمية.",
+tr_train:"محطة قطار",tr_metro:"مترو",tr_tram:"ترام",tr_bus:"موقف حافلات",lines:"الخطوط:",vList:"قائمة",vMap:"خريطة",fav:"إضافة إلى المفضلة",favAdd:"أُضيف إلى المفضلة",favDel:"أُزيل من المفضلة",favH:"مفضلتي",favEmpty:"اضغط ☆ على مكان لتجده هنا.",
+share:"مشاركة",copied:"تم نسخ الرابط",install:"تثبيت",errMap:"تعذّر تحميل الخريطة. تحقق من الاتصال.",navMine:"أماكني",mineH:"مواقف أضفتها"}};
+for(const l in T3)Object.assign(T[l],T3[l]);
+
+
+const T4={fr:{privacy:"Politique de confidentialité"},en:{privacy:"Privacy policy"},es:{privacy:"Política de privacidad"},pt:{privacy:"Política de privacidade"},ar:{privacy:"سياسة الخصوصية"}};
+for(const l in T4)Object.assign(T[l],T4[l]);
+
+
+const T5={
+fr:{grpMove:"Se déplacer",grpServ:"Services",catPharma:"Pharmacies",catStudent:"Logement étudiant",catFood:"Aide alimentaire",catShop:"Supermarchés",
+f_carrefour:"Carrefour",f_lidl:"Lidl",f_restos:"Restos du Cœur",f_crous:"CROUS",pharmaName:"Pharmacie",studentName:"Résidence universitaire",foodName:"Aide alimentaire",shopName:"Supermarché",
+pharmaNote:"Pharmacie de garde la nuit, le dimanche ou un jour férié : 3237.fr ou le 32 37 (0,35 €/min). La pharmacie de garde est aussi affichée sur la porte des pharmacies.",
+studentNote:"Les logements CROUS se demandent sur trouverunlogement.lescrous.fr, après le dossier social étudiant (messervices.etudiant.gouv.fr).",
+foodNote:"Les jours et heures de distribution changent souvent : appelez avant de vous déplacer. Inscription et centres sur restosducoeur.org.",
+call:"Appeler",site:"Site web",crowdH:"Affluence",c0:"Faible",c1:"Moyen",c2:"Plein",crowdEst:"Estimation selon l'heure, le jour et le quartier",calmer:"plus calme vers {h}",crowdNow:"Affluence estimée maintenant",widened:"Peu de résultats tout près : recherche élargie à {r}."},
+en:{grpMove:"Getting around",grpServ:"Services",catPharma:"Pharmacies",catStudent:"Student housing",catFood:"Food aid",catShop:"Supermarkets",
+f_carrefour:"Carrefour",f_lidl:"Lidl",f_restos:"Restos du Cœur",f_crous:"CROUS",pharmaName:"Pharmacy",studentName:"Student residence",foodName:"Food aid",shopName:"Supermarket",
+pharmaNote:"Night, Sunday or public-holiday duty pharmacy: 3237.fr or call 32 37 (€0.35/min). The duty pharmacy is also posted on pharmacy doors.",
+studentNote:"CROUS housing is requested on trouverunlogement.lescrous.fr, after the student social file (messervices.etudiant.gouv.fr).",
+foodNote:"Distribution days and times change often: call before you go. Registration and centres on restosducoeur.org.",
+call:"Call",site:"Website",crowdH:"Crowding",c0:"Low",c1:"Medium",c2:"Full",crowdEst:"Estimate based on time, day and area",calmer:"quieter around {h}",crowdNow:"Estimated crowding now",widened:"Few results nearby: search widened to {r}."},
+es:{grpMove:"Moverse",grpServ:"Servicios",catPharma:"Farmacias",catStudent:"Residencias",catFood:"Ayuda alimentaria",catShop:"Supermercados",
+f_carrefour:"Carrefour",f_lidl:"Lidl",f_restos:"Restos du Cœur",f_crous:"CROUS",pharmaName:"Farmacia",studentName:"Residencia universitaria",foodName:"Ayuda alimentaria",shopName:"Supermercado",
+pharmaNote:"Farmacia de guardia de noche, domingo o festivo: 3237.fr o el 32 37 (0,35 €/min). También aparece en la puerta de las farmacias.",
+studentNote:"El alojamiento CROUS se solicita en trouverunlogement.lescrous.fr, tras el expediente social estudiantil (messervices.etudiant.gouv.fr).",
+foodNote:"Los días y horarios cambian a menudo: llame antes de ir. Inscripción y centros en restosducoeur.org.",
+call:"Llamar",site:"Sitio web",crowdH:"Afluencia",c0:"Baja",c1:"Media",c2:"Lleno",crowdEst:"Estimación según la hora, el día y la zona",calmer:"más tranquilo hacia las {h}",crowdNow:"Afluencia estimada ahora",widened:"Pocos resultados cerca: búsqueda ampliada a {r}."},
+pt:{grpMove:"Deslocar-se",grpServ:"Serviços",catPharma:"Farmácias",catStudent:"Residências",catFood:"Ajuda alimentar",catShop:"Supermercados",
+f_carrefour:"Carrefour",f_lidl:"Lidl",f_restos:"Restos du Cœur",f_crous:"CROUS",pharmaName:"Farmácia",studentName:"Residência universitária",foodName:"Ajuda alimentar",shopName:"Supermercado",
+pharmaNote:"Farmácia de serviço à noite, ao domingo ou feriado: 3237.fr ou o 32 37 (0,35 €/min). Também está afixada na porta das farmácias.",
+studentNote:"O alojamento CROUS pede-se em trouverunlogement.lescrous.fr, após o processo social estudantil (messervices.etudiant.gouv.fr).",
+foodNote:"Os dias e horários mudam com frequência: ligue antes de ir. Inscrição e centros em restosducoeur.org.",
+call:"Ligar",site:"Site",crowdH:"Lotação",c0:"Fraca",c1:"Média",c2:"Cheio",crowdEst:"Estimativa segundo a hora, o dia e a zona",calmer:"mais calmo por volta das {h}",crowdNow:"Lotação estimada agora",widened:"Poucos resultados perto: pesquisa alargada a {r}."},
+ar:{grpMove:"التنقل",grpServ:"خدمات",catPharma:"صيدليات",catStudent:"سكن طلابي",catFood:"مساعدة غذائية",catShop:"متاجر كبرى",
+f_carrefour:"Carrefour",f_lidl:"Lidl",f_restos:"Restos du Cœur",f_crous:"CROUS",pharmaName:"صيدلية",studentName:"إقامة جامعية",foodName:"مساعدة غذائية",shopName:"متجر كبير",
+pharmaNote:"صيدلية المناوبة ليلًا أو يوم الأحد أو العطل: 3237.fr أو الرقم 32 37 (0.35 يورو/دقيقة). تُعلَّق أيضًا على باب الصيدليات.",
+studentNote:"يُطلب سكن CROUS عبر trouverunlogement.lescrous.fr بعد ملف الطالب الاجتماعي (messervices.etudiant.gouv.fr).",
+foodNote:"تتغير أيام وأوقات التوزيع كثيرًا: اتصل قبل الذهاب. التسجيل والمراكز على restosducoeur.org.",
+call:"اتصال",site:"الموقع",crowdH:"الازدحام",c0:"ضعيف",c1:"متوسط",c2:"ممتلئ",crowdEst:"تقدير حسب الساعة واليوم والحي",calmer:"أهدأ نحو {h}",crowdNow:"الازدحام المقدّر الآن",widened:"نتائج قليلة بالقرب: تم توسيع البحث إلى {r}."}};
+for(const l in T5)Object.assign(T[l],T5[l]);
+
+
+const T6={
+fr:{loadingT:"Recherche en cours… {s} s",slowNote:"Les serveurs publics de données sont très demandés : merci de patienter quelques secondes.",retry:"Réessayer",locating:"Localisation en cours…",
+errNet:"Les serveurs de données ne répondent pas pour le moment (saturés ou pas de connexion). Réessayez dans quelques secondes.",errPreview:"Dans l'aperçu Claude, la recherche est bloquée par sécurité. Elle fonctionne sur votre site en ligne."},
+en:{loadingT:"Searching… {s} s",slowNote:"Public data servers are busy: please wait a few seconds.",retry:"Try again",locating:"Finding your location…",
+errNet:"Data servers are not responding right now (busy or no connection). Try again in a few seconds.",errPreview:"In the Claude preview, search is blocked for security. It works on your live site."},
+es:{loadingT:"Buscando… {s} s",slowNote:"Los servidores públicos de datos están muy solicitados: espere unos segundos.",retry:"Reintentar",locating:"Localizando…",
+errNet:"Los servidores de datos no responden ahora mismo (saturados o sin conexión). Inténtelo en unos segundos.",errPreview:"En la vista previa de Claude la búsqueda está bloqueada por seguridad. Funciona en su sitio en línea."},
+pt:{loadingT:"A procurar… {s} s",slowNote:"Os servidores públicos de dados estão muito solicitados: aguarde alguns segundos.",retry:"Tentar de novo",locating:"A localizar…",
+errNet:"Os servidores de dados não respondem neste momento (saturados ou sem ligação). Tente de novo dentro de segundos.",errPreview:"Na pré-visualização do Claude a pesquisa está bloqueada por segurança. Funciona no seu site online."},
+ar:{loadingT:"جارٍ البحث… {s} ث",slowNote:"خوادم البيانات العامة مزدحمة: يُرجى الانتظار بضع ثوانٍ.",retry:"إعادة المحاولة",locating:"جارٍ تحديد موقعك…",
+errNet:"خوادم البيانات لا تستجيب حاليًا (مزدحمة أو لا يوجد اتصال). أعد المحاولة بعد ثوانٍ.",errPreview:"في معاينة Claude البحث محظور للأمان، ويعمل على موقعك المنشور."}};
+for(const l in T6)Object.assign(T[l],T6[l]);
+
+
+const T7={
+fr:{catStay:"Hébergement",f_hotel:"Hôtels",f_budget:"Auberges, chambres d'hôtes",f_rent:"Locations meublées",st_hotel:"Hôtel",st_motel:"Motel",st_hostel:"Auberge de jeunesse",st_guest_house:"Chambre d'hôtes",st_apartment:"Location meublée",st_chalet:"Gîte / chalet",
+stayIn:"Arrivée",stayOut:"Départ",stayAd:"Voyageurs",seeOn:"Voir les dispos sur {s}",stayHint:"Logements disponibles et prix à {c} pour vos dates, sur le site choisi.",pickFirst:"Cherchez d'abord un lieu ci-dessus.",
+stayNote:"Prix et disponibilités en temps réel : boutons Airbnb, Booking ou « Disponibilités ». La liste vient d'OpenStreetMap, avec l'accessibilité quand elle est connue.",avail:"Disponibilités",rooms:"{n} chambres"},
+en:{catStay:"Accommodation",f_hotel:"Hotels",f_budget:"Hostels, B&Bs",f_rent:"Holiday rentals",st_hotel:"Hotel",st_motel:"Motel",st_hostel:"Youth hostel",st_guest_house:"B&B / guest house",st_apartment:"Holiday rental",st_chalet:"Cottage / chalet",
+stayIn:"Check-in",stayOut:"Check-out",stayAd:"Guests",seeOn:"See availability on {s}",stayHint:"Available stays and prices in {c} for your dates, on the chosen site.",pickFirst:"Search for a place above first.",
+stayNote:"Live prices and availability: Airbnb, Booking or “Availability” buttons. The list comes from OpenStreetMap, with accessibility when known.",avail:"Availability",rooms:"{n} rooms"},
+es:{catStay:"Alojamiento",f_hotel:"Hoteles",f_budget:"Albergues, casas de huéspedes",f_rent:"Apartamentos turísticos",st_hotel:"Hotel",st_motel:"Motel",st_hostel:"Albergue juvenil",st_guest_house:"Casa de huéspedes",st_apartment:"Apartamento turístico",st_chalet:"Casa rural / chalé",
+stayIn:"Llegada",stayOut:"Salida",stayAd:"Viajeros",seeOn:"Ver disponibilidad en {s}",stayHint:"Alojamientos disponibles y precios en {c} para sus fechas, en el sitio elegido.",pickFirst:"Busque primero un lugar arriba.",
+stayNote:"Precios y disponibilidad en tiempo real: botones Airbnb, Booking o «Disponibilidad». La lista viene de OpenStreetMap, con la accesibilidad cuando se conoce.",avail:"Disponibilidad",rooms:"{n} habitaciones"},
+pt:{catStay:"Alojamento",f_hotel:"Hotéis",f_budget:"Albergues, casas de hóspedes",f_rent:"Alojamento local",st_hotel:"Hotel",st_motel:"Motel",st_hostel:"Albergue da juventude",st_guest_house:"Casa de hóspedes",st_apartment:"Alojamento local",st_chalet:"Casa de campo / chalé",
+stayIn:"Chegada",stayOut:"Partida",stayAd:"Hóspedes",seeOn:"Ver disponibilidade no {s}",stayHint:"Alojamentos disponíveis e preços em {c} para as suas datas, no site escolhido.",pickFirst:"Procure primeiro um local acima.",
+stayNote:"Preços e disponibilidade em tempo real: botões Airbnb, Booking ou «Disponibilidade». A lista vem do OpenStreetMap, com a acessibilidade quando conhecida.",avail:"Disponibilidade",rooms:"{n} quartos"},
+ar:{catStay:"الإقامة",f_hotel:"فنادق",f_budget:"نُزل وبيوت ضيافة",f_rent:"شقق مفروشة",st_hotel:"فندق",st_motel:"موتيل",st_hostel:"نُزل شباب",st_guest_house:"بيت ضيافة",st_apartment:"شقة مفروشة",st_chalet:"شاليه / بيت ريفي",
+stayIn:"الوصول",stayOut:"المغادرة",stayAd:"المسافرون",seeOn:"عرض المتاح على {s}",stayHint:"الإقامات المتاحة والأسعار في {c} لتواريخك على الموقع المختار.",pickFirst:"ابحث أولًا عن مكان في الأعلى.",
+stayNote:"الأسعار والتوفر الفوري: أزرار Airbnb وBooking و«التوفر». القائمة من OpenStreetMap مع إمكانية الوصول عند توفرها.",avail:"التوفر",rooms:"{n} غرف"}};
+for(const l in T7)Object.assign(T[l],T7[l]);
+
+
+const T8={
+fr:{f_hotel:"Hôtels",f_rent:"Gîtes, locations, chambres d'hôtes",f_camping:"Campings",st_camp_site:"Camping",st_holiday:"Résidence / village vacances",st_apartment:"Gîte / location meublée",
+stayNote:"Liste officielle DATAtourisme (offices de tourisme de France), complétée par OpenStreetMap. Prix et disponibilités en temps réel : boutons Airbnb, Booking ou « Disponibilités »."},
+en:{f_hotel:"Hotels",f_rent:"Cottages, rentals, B&Bs",f_camping:"Campsites",st_camp_site:"Campsite",st_holiday:"Holiday residence / village",st_apartment:"Cottage / holiday rental",
+stayNote:"Official DATAtourisme list (French tourist offices), completed by OpenStreetMap. Live prices and availability: Airbnb, Booking or “Availability” buttons."},
+es:{f_hotel:"Hoteles",f_rent:"Casas rurales, apartamentos, B&B",f_camping:"Campings",st_camp_site:"Camping",st_holiday:"Residencia / pueblo vacacional",st_apartment:"Casa rural / apartamento",
+stayNote:"Lista oficial DATAtourisme (oficinas de turismo de Francia), completada con OpenStreetMap. Precios y disponibilidad en tiempo real: botones Airbnb, Booking o «Disponibilidad»."},
+pt:{f_hotel:"Hotéis",f_rent:"Casas de campo, alojamento local, B&B",f_camping:"Parques de campismo",st_camp_site:"Parque de campismo",st_holiday:"Residência / aldeamento de férias",st_apartment:"Casa de campo / alojamento local",
+stayNote:"Lista oficial DATAtourisme (postos de turismo de França), completada pelo OpenStreetMap. Preços e disponibilidade em tempo real: botões Airbnb, Booking ou «Disponibilidade»."},
+ar:{f_hotel:"فنادق",f_rent:"بيوت ريفية، شقق، بيوت ضيافة",f_camping:"مخيمات",st_camp_site:"مخيم",st_holiday:"إقامة / قرية عطلات",st_apartment:"بيت ريفي / شقة مفروشة",
+stayNote:"القائمة الرسمية DATAtourisme (مكاتب السياحة في فرنسا) مكمّلة بـ OpenStreetMap. الأسعار والتوفر الفوري: أزرار Airbnb وBooking و«التوفر»."}};
+for(const l in T8)Object.assign(T[l],T8[l]);
+
+
+const T9={
+fr:{liveH:"Disponibles à vos dates",liveLoading:"Recherche des chambres libres…",liveNone:"Aucune chambre libre trouvée à ces dates autour de ce lieu.",liveErr:"Les disponibilités en temps réel ne répondent pas pour le moment. La liste ci-dessous reste disponible.",priceFor:"{p} pour {n} nuit(s)",freeCancel:"Annulation gratuite",seeOffer:"Voir l'offre",rate10:"{r}/10",liveSrc:"Prix et disponibilités en temps réel (LiteAPI). Le prix final est confirmé sur le site de réservation."},
+en:{liveH:"Available for your dates",liveLoading:"Looking for free rooms…",liveNone:"No free room found for these dates around this place.",liveErr:"Live availability is not responding right now. The list below is still available.",priceFor:"{p} for {n} night(s)",freeCancel:"Free cancellation",seeOffer:"See the offer",rate10:"{r}/10",liveSrc:"Live prices and availability (LiteAPI). The final price is confirmed on the booking site."},
+es:{liveH:"Disponibles en sus fechas",liveLoading:"Buscando habitaciones libres…",liveNone:"No hay habitaciones libres en estas fechas cerca de este lugar.",liveErr:"La disponibilidad en tiempo real no responde ahora. La lista de abajo sigue disponible.",priceFor:"{p} por {n} noche(s)",freeCancel:"Cancelación gratuita",seeOffer:"Ver la oferta",rate10:"{r}/10",liveSrc:"Precios y disponibilidad en tiempo real (LiteAPI). El precio final se confirma en el sitio de reserva."},
+pt:{liveH:"Disponíveis nas suas datas",liveLoading:"A procurar quartos livres…",liveNone:"Nenhum quarto livre nestas datas perto deste local.",liveErr:"A disponibilidade em tempo real não responde neste momento. A lista abaixo continua disponível.",priceFor:"{p} por {n} noite(s)",freeCancel:"Cancelamento gratuito",seeOffer:"Ver a oferta",rate10:"{r}/10",liveSrc:"Preços e disponibilidade em tempo real (LiteAPI). O preço final é confirmado no site de reserva."},
+ar:{liveH:"متاح في تواريخك",liveLoading:"جارٍ البحث عن غرف شاغرة…",liveNone:"لا توجد غرف شاغرة في هذه التواريخ قرب هذا المكان.",liveErr:"التوفر الفوري لا يستجيب حاليًا. القائمة أدناه ما زالت متاحة.",priceFor:"{p} مقابل {n} ليلة",freeCancel:"إلغاء مجاني",seeOffer:"عرض العرض",rate10:"{r}/10",liveSrc:"أسعار وتوفر فوري (LiteAPI). يُؤكَّد السعر النهائي على موقع الحجز."}};
+for(const l in T9)Object.assign(T[l],T9[l]);
+
+/* ---------- Données des villes ---------- */
+const CITIES=[
+ {n:'Paris',p:[['09:00','20:00']],x:['r_ticket','x_paris','x_aug','x_ouvrage']},
+ {n:'Marseille',p:[['09:00','19:00']],x:['r_card','x_max24','x_aug']},
+ {n:'Lyon',p:[['09:00','19:00']],x:['r_card','x_lyon','x_aug']},
+ {n:'Toulouse',p:[['09:00','19:00']],x:['r_register','r_ticket','x_max24']},
+ {n:'Nice',p:[['09:00','19:00']],x:['r_ticket','x_nice']},
+ {n:'Nantes',p:[['09:00','19:00']],x:['r_register','x_nantes','x_pied']},
+ {n:'Montpellier',p:[['09:00','19:00']],x:['r_ticket','x_mtp']},
+ {n:'Strasbourg',p:[['09:00','19:00']],x:['r_card','x_ouvrage']},
+ {n:'Bordeaux',p:[['09:00','19:00']],x:['r_register','x_free30','x_max24']},
+ {n:'Lille',p:[['09:00','19:00']],x:['r_ticket','x_lille','x_max24']}
+];
+
+/* ---------- Outils ---------- */
+let L='fr';
+const t=(k,v)=>{let s=(T[L][k]??T.fr[k]??k);if(v)for(const a in v)s=s.split('{'+a+'}').join(v[a]);return s};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const mins=h=>{const[a,b]=h.split(':').map(Number);return a*60+(b||0)};
+const hhmm=h=>h==='24:00'?'24:00':h;
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function isHoliday(d){const y=d.getFullYear(),md=(d.getMonth()+1)+'-'+d.getDate();
+  if(['1-1','5-1','5-8','7-14','8-15','11-1','11-11','12-25'].includes(md))return true;
+  const e=easter(y);return [1,39,50].some(n=>{const x=new Date(e);x.setDate(e.getDate()+n);return x.toDateString()===d.toDateString()});}
+const fmtDist=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace(/\.0$/,'').replace('.',L==='en'?'.':',')+' km';
+function hav(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3000)}
+
+/* ---------- Langue ---------- */
+function applyLang(){
+  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+  document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.al)));
+  $('fsBtn').setAttribute('aria-label','A+');
+  renderCats();renderCities();renderMine();renderFav();renderRights();renderResults();
+  [...$('slots').children].forEach(r=>{const s=r.querySelector('select');const v=s.value;s.innerHTML=dayOpts(v)});
+}
+$('lang').addEventListener('change',e=>{L=e.target.value;store.set('gtf-lang',L);applyLang()});
+
+/* ---------- Onglets ---------- */
+const navb=document.querySelectorAll('nav button');
+function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));navb.forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));window.scrollTo(0,0);if(v==='cities')renderCities()}
+navb.forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+
+/* ---------- Recherche OSM : 6 catégories pour tous les modes ---------- */
+const CATS={
+ park:{f:['free','pmr'],mode:'driving',color:'#0b4fa8'},
+ charge:{f:['free','fast'],mode:'driving',color:'#0b7a3e'},
+ bike:{f:['rental','bpark'],def:{rental:true},mode:'walking',color:'#d4380d'},
+ scoot:{f:[],mode:'walking',color:'#7a3fd1',note:'scootNote'},
+ transit:{f:['wheel','rail'],mode:'walking',color:'#c41d7f',maxR:1000},
+ wc:{f:['free','wheel'],mode:'walking',color:'#0e7c86'},
+ pharma:{f:['wheel'],mode:'walking',color:'#15803d',note:'pharmaNote'},
+ student:{f:['crous'],mode:'walking',color:'#b45309',note:'studentNote',minR:2000},
+ food:{f:['restos'],mode:'walking',color:'#dc2626',note:'foodNote',minR:2000},
+ shop:{f:['carrefour','lidl'],mode:'walking',color:'#1d4ed8'}};
+const CATLAB={stay:'catStay',park:'catPark',charge:'catCharge',bike:'catBike',scoot:'catScoot',transit:'catTransit',wc:'catWc',pharma:'catPharma',student:'catStudent',food:'catFood',shop:'catShop'};
+let CAT=store.get('gtf-cat','park');try{const u=new URLSearchParams(location.search).get('cat')||(location.hash.startsWith('#cat-')?location.hash.slice(5):'');if(CATS[u])CAT=u}catch(e){}if(!CATS[CAT])CAT='park';
+let WIDE=0,DENS=0,RES=null,PLACE='',CENTER=null,filt={...(CATS[CAT].def||{})},VIEW='list';
+const CACHE={};
+function renderCats(){document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===CAT));
+  $('filters').innerHTML=CATS[CAT].f.map(k=>'<button class="chip" type="button" data-f="'+k+'" aria-pressed="'+(!!filt[k])+'">'+esc(t('f_'+k))+'</button>').join('');
+  $('catNote').textContent=CATS[CAT].note?t(CATS[CAT].note):''}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.cat===CAT)return;CAT=b.dataset.cat;store.set('gtf-cat',CAT);filt={...(CATS[CAT].def||{})};RES=null;$('results').innerHTML='';renderCats();if(CENTER)searchAt(CENTER[0],CENTER[1],PLACE);else drawMap()});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.f;filt[k]=!filt[k];b.setAttribute('aria-pressed',filt[k]);renderResults()});
+function status(html,cls){$('status').innerHTML=html?'<div class="msg '+(cls||'')+'" role="status">'+html+'</div>':''}
+async function fetchT(url,opt,ms){const c=new AbortController();const id=setTimeout(()=>c.abort(),ms||20000);try{return await fetch(url,{...(opt||{}),signal:c.signal})}finally{clearTimeout(id)}}
+async function geocode(q,auto){
+  const x=(auto?'&autocomplete=1':'')+(CENTER?'&lat='+CENTER[0].toFixed(3)+'&lon='+CENTER[1].toFixed(3):'');
+  const urls=['https://data.geopf.fr/geocodage/search?limit=6'+x+'&q=','https://api-adresse.data.gouv.fr/search/?limit=6'+x+'&q='];
+  for(const u of urls){try{const r=await fetchT(u+encodeURIComponent(q),{},8000);if(r.ok){const j=await r.json();return j.features||[]}}catch(e){}}
+  throw new Error('net');
+}
+function query(cat){
+  return{park:'nwr["amenity"="parking"];nwr["amenity"="parking_space"]["parking_space"="disabled"];',
+    charge:'nwr["amenity"="charging_station"];',
+    bike:'nwr["amenity"="bicycle_rental"];nwr["amenity"="bicycle_parking"];',
+    scoot:'nwr["amenity"~"^(kick-scooter_rental|kick-scooter_parking|small_electric_vehicle_parking)$"];nwr["amenity"="bicycle_rental"]["rental"~"scooter"];',
+    transit:'node["highway"="bus_stop"];nwr["railway"~"^(station|halt|tram_stop)$"];nwr["public_transport"="station"];',
+    wc:'nwr["amenity"="toilets"];',
+    pharma:'nwr["amenity"="pharmacy"];nwr["healthcare"="pharmacy"];',
+    student:'nwr["building"="dormitory"];nwr["amenity"~"^(dormitory|student_accommodation)$"];nwr["building"~"^(residential|apartments|yes)$"]["operator"~"crous",i];',
+    food:'nwr["social_facility"~"^(food_bank|soup_kitchen)$"];nwr["amenity"~"^(social_facility|community_centre)$"]["name"~"restos? du c",i];',
+    stay:'nwr["tourism"~"^(hotel|motel|hostel|guest_house|apartment|chalet|camp_site)$"];',
+    shop:'nwr["shop"]["brand"~"^(carrefour|lidl)",i];nwr["shop"]["name"~"^(carrefour|lidl)",i];'}[cat];
+}
+const bbox=(lat,lon,r)=>{const a=r/111320,b=r/(111320*Math.cos(lat*Math.PI/180));return [lat-a,lon-b,lat+a,lon+b].map(x=>x.toFixed(5)).join(',')};
+/* Serveurs Overpass publics : interrogés en parallèle (2 tout de suite, 2 autres après 3 s), la première réponse valide gagne. */
+/* ---------- Données préparées chaque semaine (toute la France, servies par Cloudflare) ----------
+   Mettez ici l'adresse de votre projet « gare-toi-data » (voir GUIDE-SERVEUR-DONNEES.txt).
+   Vide = l'application interroge directement les serveurs publics (plus lent). */
+const DATA_URL='https://henocmangannon-cell.github.io/Gare-toi-facile';
+const CELL=0.25,TILE={};
+async function tileGet(cat,key){const k=cat+'/'+key;if(k in TILE)return TILE[k];
+  const r=await fetchT(DATA_URL.replace(/\/+$/,'')+'/t/'+k+'.json',{},8000);
+  if(r.status===404)return TILE[k]=[];
+  if(!r.ok)throw new Error(r.status);
+  return TILE[k]=await r.json()}
+async function tileFetch(lat,lon,rad,cat){
+  const a=rad/111320,b=rad/(111320*Math.cos(lat*Math.PI/180));
+  const y0=Math.floor((lat-a)/CELL),y1=Math.floor((lat+a)/CELL),x0=Math.floor((lon-b)/CELL),x1=Math.floor((lon+b)/CELL);
+  const keys=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)keys.push(y+'_'+x);
+  if(keys.length>16)throw new Error('zone');
+  const parts=await Promise.all(keys.map(k=>tileGet(cat,k)));
+  const T={n:'node',w:'way',r:'relation'};
+  return [].concat(...parts).filter(e=>Math.abs(e[2]-lat)<=a&&Math.abs(e[3]-lon)<=b).map(e=>({type:T[e[0]]||'node',id:e[1],lat:e[2],lon:e[3],tags:e[4]}))}
+const EPS=['https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+function hedged(body){return new Promise((ok,ko)=>{const ctrls=[];let done=false,running=0;const deadline=Date.now()+40000;
+  const end=(f,v)=>{if(done)return;done=true;ctrls.forEach(c=>{try{c.abort()}catch(e){}});f(v)};
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  /* Un serveur saturé répond « occupé » (429/502/503/504) en moins d'une seconde : on le réessaie avec un délai croissant. */
+  const worker=async ep=>{running++;let wait=800;
+    while(!done&&Date.now()<deadline){const c=new AbortController();ctrls.push(c);const t=setTimeout(()=>c.abort(),Math.min(25000,deadline-Date.now()));
+      try{const r=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(body),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:c.signal});
+        if(r.ok){const j=await r.json();if(Array.isArray(j.elements)){clearTimeout(t);end(ok,j.elements);return}}
+        else if(![429,502,503,504].includes(r.status)){clearTimeout(t);break}
+      }catch(e){if(done)return}
+      clearTimeout(t);if(done)return;await sleep(wait+Math.random()*400);wait=Math.min(wait*1.8,6000)}
+    if(--running===0)end(ko,new Error('busy'))};
+  worker(EPS[0]);worker(EPS[1]);
+  setTimeout(()=>{if(!done){worker(EPS[2]);worker(EPS[3])}},3000);
+  setTimeout(()=>end(ko,new Error('timeout')),40500)})}
+/* Cache : en mémoire + sur l'appareil pendant 24 h (réouverture instantanée, marche hors ligne). */
+const DAY=864e5;
+function cacheGet(key){if(CACHE[key])return CACHE[key];try{const all=JSON.parse(localStorage.getItem('gtf-cache')||'{}');const e=all[key];if(e&&Date.now()-e.t<DAY)return CACHE[key]=e.els}catch(e){}return null}
+function cachePut(key,els){CACHE[key]=els;try{const all=JSON.parse(localStorage.getItem('gtf-cache')||'{}');all[key]={t:Date.now(),els};
+  const ks=Object.keys(all).sort((a,b)=>all[b].t-all[a].t);ks.slice(20).forEach(k=>delete all[k]);localStorage.setItem('gtf-cache',JSON.stringify(all))}catch(e){try{localStorage.removeItem('gtf-cache')}catch(e2){}}}
+async function overpass(lat,lon,rad,cat){
+  if(DATA_URL){try{return await tileFetch(lat,lon,rad,cat)}catch(e){}}
+  const key=cat+':'+lat.toFixed(3)+','+lon.toFixed(3)+':'+rad;const c=cacheGet(key);if(c)return c;
+  const els=await hedged('[out:json][timeout:25][bbox:'+bbox(lat,lon,rad)+'];('+query(cat)+');out center tags 400;');
+  cachePut(key,els.map(e=>({type:e.type,id:e.id,lat:e.lat,lon:e.lon,center:e.center,tags:e.tags})));return els;
+}
+const SOCK={type2_combo:'CCS Combo',chademo:'CHAdeMO',type2:'Type 2',type2_cable:'Type 2',typee:'E/F',tesla_supercharger:'Tesla',type3c:'Type 3'};
+const kw=v=>{const n=parseFloat(String(v||'').replace(',','.'));return isNaN(n)?0:(/w$/i.test(String(v).trim())&&!/kw/i.test(v)?n/1000:n)};
+function toItem(e,lat,lon){const g=e.tags||{},la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon,am=g.amenity||'';
+  let kind;
+  const nm=(g.name||'')+' '+(g.operator||'')+' '+(g.brand||'');
+  if(am==='pharmacy'||g.healthcare==='pharmacy')kind='pharma';
+  else if(/^(hotel|motel|hostel|guest_house|apartment|chalet|camp_site|holiday)$/.test(g.tourism||''))kind='stay';
+  else if(g.shop&&/carrefour|lidl/i.test(nm))kind='shop';
+  else if(g.building==='dormitory'||am==='dormitory'||am==='student_accommodation'||(/crous/i.test(g.operator||'')&&g.building))kind='student';
+  else if(g.social_facility==='food_bank'||g.social_facility==='soup_kitchen'||/restos? du c(œ|oe)ur/i.test(nm))kind='food';
+  else if(am==='toilets')kind='wc';
+  else if(am==='charging_station')kind='charge';
+  else if(/kick-scooter_rental/.test(am)||(am==='bicycle_rental'&&/scooter/.test(g.rental||'')))kind='srent';
+  else if(/kick-scooter_parking|small_electric_vehicle_parking/.test(am))kind='spark';
+  else if(am==='bicycle_rental')kind='rental';
+  else if(am==='bicycle_parking')kind='bpark';
+  else if(am==='parking'||am==='parking_space')kind=g.parking_space==='disabled'?'pmr':'park';
+  else if(g.railway==='tram_stop'||(g.tram==='yes'&&g.railway!=='station'))kind='tram';
+  else if(g.station==='subway'||g.subway==='yes')kind='metro';
+  else if(g.railway==='station'||g.railway==='halt'||g.train==='yes')kind='train';
+  else kind='bus';
+  const w=g.wheelchair==='designated'?'yes':g.wheelchair||'';
+  const sockets=[];let pw=kw(g['charging_station:output'])||kw(g.maxpower);
+  for(const k in SOCK){const v=g['socket:'+k];if(v&&v!=='no'){sockets.push(SOCK[k]+(+v>1?' ×'+(+v):''));pw=Math.max(pw,kw(g['socket:'+k+':output']))}}
+  const fast=pw>=50||!!(g['socket:type2_combo']&&g['socket:type2_combo']!=='no')||!!(g['socket:chademo']&&g['socket:chademo']!=='no');
+  return{id:e.type+e.id,kind,la,lo,d:la==null?0:hav(lat,lon,la,lo),name:g.name||'',
+    pmr:+g['capacity:disabled']||(g['capacity:disabled']==='yes'?1:0)||(kind==='pmr'?1:0),
+    cap:+g.capacity||0,fee:g.fee==='no'?'free':g.fee==='yes'?'paid':'unknown',
+    cond:g['fee:conditional']||g['charge:conditional']||'',hours:g.opening_hours||'',
+    street:g.parking==='street_side'||g.parking==='lane'||am==='parking_space',
+    acc:g.access||'',wheel:w,changing:g.changing_table==='yes',covered:g.covered==='yes'||['shed','building','lockers'].includes(g.bicycle_parking),
+    op:g.network||g.brand||g.operator||'',lines:(g.route_ref||'').split(';').map(x=>x.trim()).filter(Boolean).join(', '),sockets,pw:Math.round(pw),fast,
+    addr:[g['addr:housenumber'],g['addr:street'],g['addr:city']].filter(Boolean).join(' '),
+    stype:g.tourism||'',stars:parseInt(g.stars)||0,rooms:+g.rooms||0,desc:g['dt:desc']||'',th:!!g['dt:th'],
+    phone:g.phone||g['contact:phone']||'',web:g.website||g['contact:website']||'',
+    restos:/restos? du c(œ|oe)ur/i.test(nm),crous:/crous/i.test(nm),
+    brand:/lidl/i.test(nm)?'Lidl':/carrefour/i.test(nm)?((g.brand||g.name||'Carrefour').match(/carrefour( (market|city|express|contact|montagne|bio))?/i)||['Carrefour'])[0]:''}}
+let SEQ=0,TICK=null;
+function loadingUI(){const t0=Date.now();clearInterval(TICK);
+  const draw=()=>{const sec=Math.round((Date.now()-t0)/1000);status('<span class="spin" aria-hidden="true"></span> '+esc(t('loadingT',{s:sec}))+(sec>=6?'<br><small>'+esc(t('slowNote'))+'</small>':''))};
+  draw();TICK=setInterval(draw,1000);
+  try{const y=$('status').getBoundingClientRect().top+scrollY-12;if(y>scrollY+innerHeight*0.6||y<scrollY)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}catch(e){}
+  $('results').innerHTML='<p class="muted">&nbsp;</p>'+'<div class="card skel"><i></i><i></i><i></i></div>'.repeat(3)}
+function stopLoading(){clearInterval(TICK);TICK=null}
+async function searchAt(lat,lon,label){
+  const my=++SEQ;CENTER=[lat,lon];PLACE=label;RES=null;store.set('gtf-last',{lat,lon,label});
+  $('sugg').hidden=true;loadingUI();
+  const cat=CAT,want=+$('radius').value;
+  let rad=Math.max(Math.min(want,CATS[cat].maxR||1e9),CATS[cat].minR||0);
+  const steps=[rad,3000,10000].filter((v,i,a)=>v>=rad&&a.indexOf(v)===i);
+  try{let list=[],used=rad;
+    for(const r of steps){used=r;const els=await overpass(lat,lon,r,cat);if(cat!==CAT||my!==SEQ)return;
+      const seen=new Set();
+      list=els.map(e=>toItem(e,lat,lon)).filter(x=>x.la!=null&&x.d<=r*1.05&&!['private','no'].includes(x.acc)&&!seen.has(x.id)&&seen.add(x.id)).sort((a,b)=>a.d-b.d);
+      if(list.length>=3)break}
+    WIDE=used>rad?used:0;
+    DENS=cat==='transit'?list.length*(1e6/(Math.PI*used*used)):0;
+    if(cat==='transit'){const seen=new Set();list=list.filter(r=>{if(!r.name)return true;const k=r.kind+'|'+r.name.toLowerCase();if(seen.has(k))return false;seen.add(k);return true})}
+    stopLoading();RES=list;status('');renderResults();
+  }catch(e){if(my!==SEQ)return;stopLoading();$('results').innerHTML='';
+    const inPreview=/claude\.ai|claudeusercontent/.test(location.hostname);
+    status(esc(t(inPreview?'errPreview':'errNet'))+'<div class="acts"><button class="btn" type="button" id="retryBtn">'+esc(t('retry'))+'</button></div>','err');
+    const b=$('retryBtn');if(b)b.onclick=()=>searchAt(lat,lon,label)}
+}
+const PRED={free:r=>r.fee==='free',pmr:r=>r.pmr>0,rental:r=>r.kind==='rental',bpark:r=>r.kind==='bpark',wheel:r=>r.wheel==='yes',fast:r=>r.fast,rail:r=>['train','metro','tram'].includes(r.kind),restos:r=>r.restos,crous:r=>r.crous,carrefour:r=>r.brand.startsWith('Carrefour'),lidl:r=>r.brand==='Lidl',hotel:r=>/^(hotel|motel)$/.test(r.stype),budget:r=>/^(hostel|guest_house)$/.test(r.stype),rent:r=>/^(apartment|chalet|guest_house|hostel|holiday)$/.test(r.stype),camping:r=>r.stype==='camp_site'};
+const visible=()=>RES?RES.filter(r=>Object.keys(filt).every(k=>!filt[k]||PRED[k](r))):[];
+const FALL={pmr:'pmrSpot',rental:'bikeRental',bpark:'bikePark',wc:'wcName',charge:'chargeName',srent:'scootRent',spark:'scootPark',train:'tr_train',metro:'tr_metro',tram:'tr_tram',bus:'tr_bus',pharma:'pharmaName',student:'studentName',food:'foodName',shop:'shopName',stay:'st_hotel'};
+const kindLabel=r=>r.kind==='stay'?t('st_'+r.stype):r.kind==='park'?(r.street?t('streetSpot'):t('unnamed')):r.kind==='shop'&&r.brand?r.brand:r.kind==='food'&&r.restos?'Restos du Cœur':t(FALL[r.kind]);
+const titleOf=r=>r.name||kindLabel(r);
+const routeUrl=(r,mode)=>'https://www.google.com/maps/dir/?api=1&travelmode='+(mode||CATS[CAT].mode)+'&destination='+r.la.toFixed(6)+','+r.lo.toFixed(6);
+function tagsOf(r){const tg=[];
+  if(r.name&&r.kind!=='park'&&!r.name.toLowerCase().includes(kindLabel(r).toLowerCase()))tg.push(kindLabel(r));
+  if(r.pmr>0&&(r.kind==='park'||r.kind==='pmr')&&!(r.kind==='pmr'&&!r.name))tg.push('♿ '+t('pmrN',{n:r.pmr}));
+  if(r.kind==='charge'){if(r.pw)tg.push('⚡ '+t('power',{n:r.pw}));if(r.fast&&!r.pw)tg.push('⚡ '+t('f_fast'))}
+  if(r.cap)tg.push(r.kind==='park'?t('cap',{n:r.cap}):r.kind==='charge'?t('points',{n:r.cap}):t('bikeCap',{n:r.cap}));
+  if(r.wheel&&!['park','pmr','charge','stay'].includes(r.kind))tg.push('♿ '+t(r.wheel==='yes'?'wheelYes':r.wheel==='limited'?'wheelLim':'wheelNo'));
+  if(r.kind==='stay'){if(r.stars)tg.push('★'.repeat(Math.min(r.stars,5)));if(r.th)tg.push('♿ Tourisme & Handicap');if(r.rooms)tg.push(t('rooms',{n:r.rooms}));if(r.wheel&&!r.th)tg.push('♿ '+t(r.wheel==='yes'?'wheelYes':r.wheel==='limited'?'wheelLim':'wheelNo'))}
+  if(r.changing)tg.push(t('changing'));
+  if(r.covered&&r.kind==='bpark')tg.push(t('covered'));
+  if(r.op&&['rental','srent','charge','spark','train','metro','tram','bus'].includes(r.kind))tg.push(r.op);
+  if(r.acc==='customers')tg.push(t('private'));
+  return tg}
+/* Affluence estimée : heure, jour, férié, type de transport, densité du quartier.
+   Aucune donnée temps réel nationale gratuite n'existe : c'est une estimation, affichée comme telle. */
+const TRANSIT=['train','metro','tram','bus'];
+function crowdAt(kind,d){
+  const day=d.getDay(),h=d.getHours()+d.getMinutes()/60,wk=day>=1&&day<=5&&!isHoliday(d);
+  let s;
+  if(h<6||h>=22.5)s=0;
+  else if(wk&&((h>=7&&h<9.5)||(h>=16.5&&h<19.5)))s=2;
+  else if(wk)s=(h>=9.5&&h<16.5)?1:0.5;
+  else if(day===6&&!isHoliday(d))s=(h>=11&&h<19)?1:0.4;
+  else s=(h>=14&&h<19)?0.7:0.3;
+  const urb=DENS>=30?0.6:DENS>=8?0:-0.6;
+  const mode={metro:0.4,train:0.2,tram:0.2,bus:0}[kind]||0;
+  const v=s+urb+mode;return v>=1.9?2:v>=0.9?1:0}
+function crowdHTML(kind,d,full){
+  const l=crowdAt(kind,d);let extra='';
+  if(l===2){for(let i=1;i<=12;i++){const n=new Date(d.getTime()+i*30*60000);if(crowdAt(kind,n)<2){extra=' · '+t('calmer',{h:n.getHours()+'h'+(n.getMinutes()>=30?'30':'')});break}}}
+  return '<div class="crowd c'+l+'" role="img" aria-label="'+esc(t('crowdH')+' : '+t('c'+l))+'"><span class="gauge" aria-hidden="true"><i></i><i></i><i></i></span><b>'+esc(t('c'+l))+'</b>'+(full||extra?'<small>'+esc((full?t('crowdEst'):'')+(full?extra:extra.replace(/^ · /,'')))+'</small>':'')+'</div>'}
+
+let FAV=store.get('gtf-fav',[]);
+const isFav=id=>FAV.some(f=>f.id===id);
+function renderResults(){
+  if(!RES)return;
+  const list=visible();
+  let head='<p class="muted">'+esc(t('found',{n:list.length,p:PLACE}))+'</p>';
+  if(WIDE)head+='<div class="msg">'+esc(t('widened',{r:fmtDist(WIDE)}))+'</div>';
+  if(CAT==='transit'&&RES.length){const k=RES.some(r=>r.kind==='metro')?'metro':RES.some(r=>r.kind==='tram')?'tram':'bus';
+    head+='<div class="crowdbox"><strong>'+esc(t('crowdNow'))+'</strong>'+crowdHTML(k,new Date(),true)+'</div>'}
+  drawMap();
+  if(!list.length){$('results').innerHTML=head+'<div class="msg">'+esc(t('none'))+'</div>';return}
+  $('results').innerHTML=head+list.slice(0,60).map(r=>{
+    const showFee=['park','pmr','wc','charge'].includes(r.kind)||r.fee!=='unknown';
+    const b=!showFee?'':r.fee==='free'?'<span class="badge free">✓ '+esc(t('free'))+'</span>':r.fee==='paid'?'<span class="badge pay">'+esc(t('paid'))+'</span>':'<span class="badge unk">'+esc(t('unknown'))+'</span>';
+    const tg=tagsOf(r);
+    const car=CATS[CAT].mode==='driving';
+    return '<article class="card"><div class="row"><div><h3>'+esc(titleOf(r))+'</h3><p class="addr">'+esc(t('dist',{d:fmtDist(r.d)}))+(r.addr?' · '+esc(r.addr):'')+'</p></div>'+b+'</div>'+
+    (tg.length?'<div class="tags">'+tg.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>':'')+
+    (TRANSIT.includes(r.kind)?crowdHTML(r.kind,new Date()):'')+
+    (r.sockets.length?'<p style="margin:4px 0"><strong>'+esc(t('sockets'))+'</strong> '+esc(r.sockets.join(', '))+'</p>':'')+
+    (r.kind==='stay'&&r.desc?'<p style="margin:6px 0;color:var(--mute)">'+esc(r.desc)+'</p>':'')+
+    (r.lines?'<p style="margin:4px 0"><strong>'+esc(t('lines'))+'</strong> <span dir="ltr">'+esc(r.lines)+'</span></p>':'')+
+    (r.cond?'<p style="margin:4px 0"><strong>'+esc(t('freeWhen'))+'</strong> <span dir="ltr">'+esc(r.cond)+'</span></p>':'')+
+    (r.hours?'<p style="margin:4px 0"><strong>'+esc(t('hours'))+'</strong> <span dir="ltr">'+esc(r.hours)+'</span></p>':'')+
+    '<div class="acts"><a class="btn'+(r.kind==='stay'?' ghost':'')+'" href="'+esc(routeUrl(r))+'" target="_blank" rel="noopener">'+esc(t('route'))+'</a>'+
+    (car?'<a class="btn ghost" href="https://waze.com/ul?navigate=yes&ll='+r.la.toFixed(6)+','+r.lo.toFixed(6)+'" target="_blank" rel="noopener">Waze</a>':'')+
+    (r.phone?'<a class="btn ghost" href="tel:'+esc(r.phone.replace(/[^+0-9]/g,''))+'">'+esc(t('call'))+' <span dir="ltr">'+esc(r.phone)+'</span></a>':'')+
+    (/^https?:\/\//.test(r.web)?'<a class="btn ghost" href="'+esc(r.web)+'" target="_blank" rel="noopener">'+esc(t('site'))+'</a>':'')+
+    '<button class="btn ghost" data-share="'+esc(r.id)+'">'+esc(t('share'))+'</button>'+
+    '<button class="btn ghost star" data-fav="'+esc(r.id)+'" aria-pressed="'+isFav(r.id)+'" aria-label="'+esc(t('fav'))+'">'+(isFav(r.id)?'★':'☆')+'</button></div></article>'}).join('');
+}
+$('results').addEventListener('click',async e=>{
+  const s=e.target.closest('[data-share]'),f=e.target.closest('[data-fav]');
+  if(s){const r=RES.find(x=>x.id===s.dataset.share);if(!r)return;const url='https://www.google.com/maps/search/?api=1&query='+r.la.toFixed(6)+','+r.lo.toFixed(6);
+    try{if(navigator.share){await navigator.share({title:titleOf(r),text:titleOf(r)+' — Gare-Toi Facile',url});return}}catch(err){if(err&&err.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(titleOf(r)+' '+url);toast(t('copied'))}catch(err){toast(url)}}
+  if(f){const r=RES.find(x=>x.id===f.dataset.fav);if(!r)return;
+    if(isFav(r.id)){FAV=FAV.filter(x=>x.id!==r.id);toast(t('favDel'))}else{FAV.unshift({id:r.id,title:titleOf(r),label:kindLabel(r),cat:CAT,la:r.la,lo:r.lo});toast(t('favAdd'))}
+    store.set('gtf-fav',FAV);f.setAttribute('aria-pressed',isFav(r.id));f.textContent=isFav(r.id)?'★':'☆';renderFav()}
+});
+function renderFav(){
+  $('favList').innerHTML=FAV.length?FAV.map(f=>'<article class="card"><div class="row"><div><h3>'+esc(f.title)+'</h3><p class="addr">'+esc(t(CATLAB[f.cat]||'catPark'))+'</p></div></div>'+
+    '<div class="acts"><a class="btn" href="'+esc('https://www.google.com/maps/dir/?api=1&travelmode='+((CATS[f.cat]||CATS.park).mode)+'&destination='+(+f.la).toFixed(6)+','+(+f.lo).toFixed(6))+'" target="_blank" rel="noopener">'+esc(t('route'))+'</a><button class="btn ghost" data-unfav="'+esc(f.id)+'">'+esc(t('del'))+'</button></div></article>').join('')
+    :'<div class="msg">'+esc(t('favEmpty'))+'</div>'}
+$('favList').addEventListener('click',e=>{const b=e.target.closest('[data-unfav]');if(!b)return;FAV=FAV.filter(x=>x.id!==b.dataset.unfav);store.set('gtf-fav',FAV);renderFav();renderResults();toast(t('favDel'))});
+
+/* ---------- Carte (Leaflet + fond IGN, chargés à la demande) ---------- */
+let MAP=null,LAYER=null,LLOAD=null;
+function loadLeaflet(){if(window.L&&window.L.map)return Promise.resolve();if(LLOAD)return LLOAD;
+  LLOAD=new Promise((ok,ko)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
+    const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';sc.onload=ok;sc.onerror=()=>{LLOAD=null;ko()};document.head.appendChild(sc)});return LLOAD}
+async function drawMap(){
+  if(VIEW!=='map')return;
+  try{await loadLeaflet()}catch(e){status(esc(t('errMap')),'err');return}
+  if(!MAP){MAP=window.L.map('map',{zoomControl:true}).setView(CENTER||[46.6,2.4],CENTER?15:5);
+    window.L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{maxZoom:19,attribution:'© IGN-F / Géoplateforme · données © OpenStreetMap'}).addTo(MAP);
+    LAYER=window.L.layerGroup().addTo(MAP)}
+  setTimeout(()=>MAP.invalidateSize(),50);
+  LAYER.clearLayers();
+  if(!CENTER)return;
+  window.L.circleMarker(CENTER,{radius:8,color:'#fff',weight:3,fillColor:'#ffd23f',fillOpacity:1}).addTo(LAYER);
+  const list=visible().slice(0,150),col=CATS[CAT].color,pts=[CENTER];
+  list.forEach(r=>{const free=r.fee==='free';
+    const m=window.L.circleMarker([r.la,r.lo],{radius:9,color:'#fff',weight:2,fillColor:free?'#0b7a3e':col,fillOpacity:.95}).addTo(LAYER);
+    const div=document.createElement('div');const h=document.createElement('strong');h.textContent=titleOf(r);div.appendChild(h);
+    const p=document.createElement('div');p.textContent=t('dist',{d:fmtDist(r.d)})+(r.fee!=='unknown'?' · '+t(r.fee):'');div.appendChild(p);
+    const tg=tagsOf(r).slice(0,3);if(tg.length){const q=document.createElement('div');q.textContent=tg.join(' · ');div.appendChild(q)}
+    const a=document.createElement('a');a.href=routeUrl(r);a.target='_blank';a.rel='noopener';a.textContent=t('route')+' →';div.appendChild(a);
+    m.bindPopup(div);pts.push([r.la,r.lo])});
+  if(pts.length>1)MAP.fitBounds(pts,{padding:[30,30],maxZoom:17});else MAP.setView(CENTER,16);
+}
+function setView(v){VIEW=v;$('vList').setAttribute('aria-pressed',v==='list');$('vMap').setAttribute('aria-pressed',v==='map');$('mapBox').hidden=v!=='map';$('results').hidden=v==='map';drawMap()}
+$('vList').onclick=()=>setView('list');$('vMap').onclick=()=>setView('map');
+
+let SUG=[],SUGT=null,SUGQ=0;
+function showSugg(f){SUG=f;if(!f.length){$('sugg').hidden=true;return}
+  $('sugg').innerHTML=f.map((p,i)=>'<li><button type="button" data-i2="'+i+'">'+esc(p.properties.label)+(p.properties.context?' <span class="muted">'+esc(p.properties.context)+'</span>':'')+'</button></li>').join('');
+  $('sugg').hidden=false}
+const pick=p=>{$('q').value=p.properties.label;$('sugg').hidden=true;$('q').blur();searchAt(p.geometry.coordinates[1],p.geometry.coordinates[0],p.properties.label)};
+$('sugg').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const p=SUG[+b.dataset.i2];if(p)pick(p)});
+$('q').addEventListener('input',()=>{clearTimeout(SUGT);const q=$('q').value.trim();if(q.length<3){$('sugg').hidden=true;return}
+  const my=++SUGQ;SUGT=setTimeout(async()=>{try{const f=await geocode(q,true);if(my===SUGQ&&$('q').value.trim()===q)showSugg(f)}catch(e){}},220)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Escape')$('sugg').hidden=true});
+$('sForm').addEventListener('submit',async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;
+  clearTimeout(SUGT);SUGQ++;
+  if(!$('sugg').hidden&&SUG.length){pick(SUG[0]);return}
+  status('<span class="spin" aria-hidden="true"></span> '+esc(t('loading')));
+  try{const f=await geocode(q);status('');
+    if(!f.length){status(esc(t('noPlace')),'err');return}
+    if(f.length===1||f[0].properties.score>0.7){pick(f[0]);return}
+    status(esc(t('pickPlace')));showSugg(f);
+  }catch(err){status(esc(t('errNet')),'err')}
+});
+function locate(silent){
+  if(!navigator.geolocation){if(!silent)status(esc(t('errGeo')),'err');return}
+  if(!silent)status('<span class="spin" aria-hidden="true"></span> '+esc(t('locating')));
+  const go=p=>searchAt(p.coords.latitude,p.coords.longitude,t('locBtn'));
+  try{navigator.geolocation.getCurrentPosition(go,()=>{
+      navigator.geolocation.getCurrentPosition(go,()=>{if(!silent)status(esc(t('errGeo')),'err')},{enableHighAccuracy:true,timeout:15000,maximumAge:0})},
+    {enableHighAccuracy:false,timeout:8000,maximumAge:300000})}catch(e){if(!silent)status(esc(t('errGeo')),'err')}
+}
+$('locBtn').addEventListener('click',()=>locate(false));
+$('radius').addEventListener('change',()=>{if(CENTER)searchAt(CENTER[0],CENTER[1],PLACE)});
+
+/* ---------- Installer l'application ---------- */
+let DEFERRED=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFERRED=e;$('instBtn').hidden=false});
+$('instBtn').onclick=async()=>{if(!DEFERRED)return;DEFERRED.prompt();try{await DEFERRED.userChoice}catch(e){}DEFERRED=null;$('instBtn').hidden=true};
+window.addEventListener('appinstalled',()=>{$('instBtn').hidden=true});
+
+/* ---------- Villes ---------- */
+function renderCities(){
+  const d=new Date(),hol=isHoliday(d),m=d.getHours()*60+d.getMinutes();
+  const day=new Intl.DateTimeFormat(L==='ar'?'ar':L,{weekday:'long'}).format(d)+(hol?' ('+t('holiday')+')':'');
+  $('nowLine').textContent=t('nowLine',{d:day,h:d.toTimeString().slice(0,5)});
+  const open=new Set([...document.querySelectorAll('details.city[open]')].map(x=>x.dataset.c));
+  $('cityList').innerHTML=CITIES.map(c=>{
+    const paidNow=d.getDay()!==0&&!hol&&c.p.some(([f,to])=>m>=mins(f)&&m<mins(to));
+    const ranges=c.p.map(([f,to])=>'\u2066'+f+'–'+to+'\u2069').join(', ');
+    const rules=c.x.filter(k=>k.startsWith('r_')),extra=c.x.filter(k=>k.startsWith('x_'));
+    return '<details class="city" data-c="'+esc(c.n)+'"'+(open.has(c.n)?' open':'')+'><summary><span>'+esc(c.n)+'</span><span class="badge '+(paidNow?'pay':'free')+'">'+esc(paidNow?t('nowPaid'):t('nowFree'))+'</span></summary><div>'+
+    '<p style="margin:0"><strong dir="auto">'+esc(t('paidLine',{r:ranges}))+'</strong></p><p style="margin:2px 0 0">'+esc(t('freeLine'))+'</p>'+
+    '<h4>♿ '+esc(t('pmrH'))+'</h4><ul class="l">'+rules.map(k=>'<li>'+esc(t(k))+'</li>').join('')+'</ul>'+
+    (extra.length?'<ul class="l">'+extra.map(k=>'<li>'+esc(t(k))+'</li>').join('')+'</ul>':'')+'</div></details>'}).join('');
+}
+
+/* ---------- Mes parkings ---------- */
+const DSETS={all:[0,1,2,3,4,5,6],monfri:[1,2,3,4,5],monsat:[1,2,3,4,5,6],sat:[6],sun:[0],we:[0,6]};
+const dayOpts=v=>Object.keys(DSETS).map(k=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+esc(t('d_'+k))+'</option>').join('');
+let mine=store.get('gtf-mine2',[]);
+function freeNow(pk,d){if(pk.k==='always')return true;const day=isHoliday(d)?0:d.getDay(),m=d.getHours()*60+d.getMinutes(),prev=(day+6)%7;
+  return pk.s.some(x=>{const ds=DSETS[x.d]||[],f=mins(x.f),to=mins(x.t);if(f<to)return ds.includes(day)&&m>=f&&m<to;return(ds.includes(day)&&m>=f)||(ds.includes(prev)&&m<to)})}
+function renderMine(){
+  const d=new Date();
+  $('mineList').innerHTML=mine.length?mine.map(pk=>{const ok=freeNow(pk,d);const maps='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(pk.a);
+    const sched=pk.k==='always'?'<p style="margin:4px 0 0">'+esc(t('always'))+'</p>':'<ul class="l">'+pk.s.map(x=>'<li>'+esc(t('d_'+x.d))+' : '+esc(x.f==='00:00'&&x.t==='24:00'?t('allDay'):t('fromTo',{f:hhmm(x.f),t:hhmm(x.t)}))+'</li>').join('')+'</ul>';
+    return '<article class="card"><div class="row"><div><h3>'+esc(pk.n)+'</h3><p class="addr">'+esc(pk.a)+'</p></div><span class="badge '+(ok?'free':'pay')+'">'+esc(ok?t('free'):t('paid'))+'</span></div>'+
+    (pk.p>0?'<div class="tags"><span class="tag">♿ '+esc(t('pmrN',{n:pk.p}))+'</span></div>':'')+sched+(pk.no?'<p style="margin:8px 0 0">'+esc(pk.no)+'</p>':'')+
+    '<div class="acts"><a class="btn" href="'+esc(maps)+'" target="_blank" rel="noopener">'+esc(t('route'))+'</a><button class="btn ghost" data-del="'+esc(pk.id)+'">'+esc(t('del'))+'</button></div></article>'}).join('')
+    :'<div class="msg">'+esc(t('mineEmpty'))+'</div>';
+}
+$('mineList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;mine=mine.filter(x=>x.id!==b.dataset.del);store.set('gtf-mine2',mine);renderMine();toast(t('deleted'))});
+const slots=$('slots');
+function addSlot(x={d:'monsat',f:'19:00',t:'09:00'}){const r=document.createElement('div');r.className='slot';
+  r.innerHTML='<select aria-label="'+esc(t('fSlots'))+'">'+dayOpts(x.d)+'</select><input type="time" value="'+x.f+'" aria-label="1"><input type="time" value="'+x.t+'" aria-label="2"><button type="button" aria-label="×">×</button>';
+  r.querySelector('button').onclick=()=>r.remove();slots.appendChild(r)}
+$('k').addEventListener('change',()=>{$('slotsBox').hidden=$('k').value!=='slots';if(!$('slotsBox').hidden&&!slots.children.length)addSlot()});
+$('addSlot').onclick=()=>addSlot();
+$('form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim(),k=$('k').value;
+  const s=[...slots.children].map(r=>{const[a,b,c]=r.querySelectorAll('select,input');return{d:a.value,f:b.value||'00:00',t:(!c.value||c.value==='00:00')?'24:00':c.value}});
+  if(k==='slots'&&!s.length){toast(t('needSlot'));return}
+  mine.unshift({id:'m'+Date.now(),n:v('n'),a:v('a'),p:+v('p')||0,k,s:k==='slots'?s:[],no:v('no')});store.set('gtf-mine2',mine);
+  e.target.reset();slots.innerHTML='';$('slotsBox').hidden=true;renderMine();toast(t('saved'));window.scrollTo(0,0)});
+
+/* ---------- Droits ---------- */
+function renderRights(){$('rightsBody').innerHTML=t('rights').map(([h,items])=>'<div class="card"><h3>'+esc(h)+'</h3><ul class="l">'+items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div>').join('')}
+
+/* ---------- Taille du texte ---------- */
+const sizes=['17px','20px','23px'];let si=store.get('gtf-fs',0);
+const applyFs=()=>{document.documentElement.style.setProperty('--fs',sizes[si]);$('fsBtn').textContent=si===2?'A−':'A+'};
+$('fsBtn').onclick=()=>{si=(si+1)%3;store.set('gtf-fs',si);applyFs()};
+
+/* ---------- Démarrage ---------- */
+const nav=(navigator.language||'fr').slice(0,2);
+L=store.get('gtf-lang',T[nav]?nav:'fr');if(!T[L])L='fr';$('lang').value=L;
+applyFs();applyLang();
+(async()=>{try{
+  const last=store.get('gtf-last',null);
+  const perm=navigator.permissions?await navigator.permissions.query({name:'geolocation'}).catch(()=>null):null;
+  if(perm&&perm.state==='granted')return locate(true);
+  if(last&&isFinite(last.lat)&&isFinite(last.lon)){$('q').value=last.label===t('locBtn')?'':last.label;searchAt(last.lat,last.lon,last.label)}
+}catch(e){}})();
+setInterval(()=>{renderCities();renderMine();if(CAT==='transit'&&VIEW==='list')renderResults()},60000);
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.includes('claudeusercontent'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
