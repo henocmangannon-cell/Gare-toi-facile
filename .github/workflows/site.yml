@@ -1,4 +1,4 @@
-name: Préparer le site Gare-Toi (v16)
+name: Préparer le site Gare-Toi (v17)
 
 on:
   workflow_dispatch:
@@ -13,7 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Construire la version 16
+      - name: Construire la version 17
+        env:
+          CONTACT: ${{ vars.CONTACT }}
         run: |
           mkdir work && cd work
           cat > build_app.py <<'PY'
@@ -21,26 +23,17 @@ jobs:
           B="https://hidden-leaf-9919.henocmangannon.workers.dev/"
           F=["GUIDE-APPLICATION.txt", "MISE-EN-LIGNE.txt", "assetlinks.json", "icon.svg", "icons/apple-touch-icon.png", "icons/favicon-48.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png", "index.html", "manifest.webmanifest", "politique-confidentialite.html", "screenshots/arabe.png", "screenshots/large.png", "screenshots/recharge.png", "screenshots/recherche.png", "screenshots/villes.png", "sw.js"]
           for f in F:
-              d=urllib.request.urlopen(urllib.request.Request(B+f+"?n=16",headers={"User-Agent":"Mozilla/5.0"})).read()
+              d=urllib.request.urlopen(urllib.request.Request(B+f+"?n=17",headers={"User-Agent":"Mozilla/5.0"})).read()
               os.makedirs(os.path.dirname("app/"+f) or "app",exist_ok=True)
               open("app/"+f,"wb").write(d)
           os.makedirs("app/.well-known",exist_ok=True)
           open("app/.well-known/assetlinks.json","wb").write(open("app/assetlinks.json","rb").read())
           open("app/_redirects","w").write("/.well-known/assetlinks.json /assetlinks.json 200\n")
-          a=open("app/index.html",encoding="utf-8").read()
-          OLD="if(r.ok){const j=await r.json();return j.features||[]}}catch(e){}}\n  throw new Error('net');"
-          NEW="if(r.ok){const j=await r.json();return rankGeo(q,j.features||[])}}catch(e){}}\n  throw new Error('net');\n}\n/* Une ville tap\u00e9e telle quelle (\u00ab Toulouse \u00bb) passe avant une rue du m\u00eame nom pr\u00e8s de la derni\u00e8re recherche. */\nfunction rankGeo(q,fs){const n=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();\n  const nq=n(q),sc=f=>{const p=f.properties||{};const city=n(p.city||p.name),nm=n(p.name);\n    if(p.type==='municipality'&&(nm===nq||city===nq))return 3;if(p.type==='municipality'&&nm.startsWith(nq))return 2;return 0};\n  return fs.map((f,i)=>[sc(f),i,f]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(x=>x[2]);"
-          assert a.count(OLD)==1
-          a=a.replace(OLD,NEW)
-          open("app/index.html","w",encoding="utf-8",newline="").write(a)
-          s=open("app/sw.js").read();assert "gare-toi-v15" in s;s=s.replace("gare-toi-v15","gare-toi-v16");open("app/sw.js","w",newline="").write(s)
-          print("index",hashlib.sha256(a.encode()).hexdigest())
+          P="<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Confidentialit\u00e9 \u2013 Gare-Toi Facile</title>\n<meta name=\"theme-color\" content=\"#0b4fa8\">\n<link rel=\"icon\" href=\"icon.svg\" type=\"image/svg+xml\">\n<style>\n/* VOICE: clair et honn\u00eate, un texte l\u00e9gal lisible par tous.\n   IDEA: une notice officielle d'une page.\n   PICTURE: aucune \u2014 le texte, bien pos\u00e9.\n   COLOUR and TYPE: bandeau bleu de l'app, corps noir sur blanc, police syst\u00e8me.\n   LAYOUT: une colonne de 70 caract\u00e8res. */\n:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1424);--ink:light-dark(#0d1b33,#eef3fb);--mute:light-dark(#4a5a75,#a9b6cc);--line:light-dark(#d5deec,#2a3a58);--link:light-dark(#0b4fa8,#8fb8ff)}\n:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}\n*{box-sizing:border-box;min-width:0}\nbody{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,\"Segoe UI\",sans-serif;overflow-x:clip}\nheader{background:#0b4fa8;color:#fff;padding:22px max(5vw,16px)}\nheader h1{margin:0;font-size:1.6rem;line-height:1.1;max-width:720px;margin-inline:auto}\nheader p{margin:4px auto 0;max-width:720px;opacity:.9}\nmain{max-width:720px;margin:auto;padding:20px max(5vw,16px) 48px}\nh2{font-size:1.2rem;margin:28px 0 6px}\na{color:var(--link)}\ntable{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0}\nth,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}\n.back{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:#0b4fa8;color:#fff;text-decoration:none;font-weight:700;margin-top:24px}\n.muted{color:var(--mute);font-size:.92rem}\n@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}\n</style>\n</head>\n<body>\n<header><h1>Politique de confidentialit\u00e9</h1><p>Gare-Toi Facile \u00b7 mise \u00e0 jour le 29 novembre 2026</p></header>\n<main>\n<p><strong>En bref :</strong> Gare-Toi Facile ne demande aucun compte, n'utilise aucun cookie publicitaire, aucun outil de mesure d'audience et ne revend aucune donn\u00e9e. Ce que vous enregistrez (favoris, parkings ajout\u00e9s, langue) reste sur votre appareil.</p>\n\n<h2>1. Donn\u00e9es stock\u00e9es sur votre appareil</h2>\n<p>Vos favoris, les parkings que vous ajoutez, la langue choisie et la taille du texte sont gard\u00e9s uniquement dans la m\u00e9moire de votre navigateur ou de l'application. Ils ne sont envoy\u00e9s \u00e0 personne. Vous pouvez les effacer \u00e0 tout moment en supprimant les donn\u00e9es du site ou en d\u00e9sinstallant l'application.</p>\n\n<h2>2. Votre position</h2>\n<p>La position n'est utilis\u00e9e que si vous appuyez sur \u00ab Autour de moi \u00bb, et seulement apr\u00e8s votre accord. Elle sert \u00e0 chercher les lieux proches puis n'est pas conserv\u00e9e. L'application ne suit pas vos d\u00e9placements.</p>\n\n<h2>3. Services ext\u00e9rieurs utilis\u00e9s</h2>\n<p>Pour afficher les r\u00e9sultats, l'application interroge des services publics de donn\u00e9es ouvertes. Ces services re\u00e7oivent la zone recherch\u00e9e et, comme pour tout site web, l'adresse IP de votre appareil.</p>\n<table class=\"stack\">\n<thead><tr><th>Service</th><th>\u00c0 quoi il sert</th><th>Ce qu'il re\u00e7oit</th></tr></thead>\n<tbody>\n<tr><td>G\u00e9oplateforme de l'IGN (France)</td><td>Trouver une adresse, afficher le fond de carte</td><td>Le texte de l'adresse tap\u00e9e, la zone de carte affich\u00e9e</td></tr>\n<tr><td>GitHub Pages (donn\u00e9es pr\u00e9par\u00e9es chaque semaine \u00e0 partir d'OpenStreetMap)</td><td>Charger rapidement les lieux de la zone</td><td>La zone de carte cherch\u00e9e</td></tr>\n<tr><td>Serveurs Overpass d'OpenStreetMap</td><td>Trouver parkings, bornes, v\u00e9los, transports, toilettes</td><td>Les coordonn\u00e9es du lieu cherch\u00e9 et le rayon</td></tr>\n<tr><td>Google Fonts, cdnjs (Cloudflare)</td><td>Charger la police d'\u00e9criture et la carte</td><td>Une demande technique de fichier</td></tr>\n<tr><td>Google Maps, Waze</td><td>Ouvrir l'itin\u00e9raire, seulement si vous appuyez sur le bouton</td><td>La destination choisie</td></tr>\n</tbody>\n</table>\n<p class=\"muted\">Chacun de ces services applique sa propre politique de confidentialit\u00e9.</p>\n\n<h2>4. Vos droits</h2>\n<p>Conform\u00e9ment au RGPD, vous pouvez demander l'acc\u00e8s, la rectification ou l'effacement de vos donn\u00e9es. Comme l'application ne conserve aucune donn\u00e9e personnelle sur un serveur, il suffit en pratique d'effacer les donn\u00e9es de l'application sur votre appareil. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>\n\n<h2>5. Contact</h2>\n<p>Responsable de l'application : <strong id=\"contact\">Gare-Toi Facile \u2014 contact : <a href=\"mailto:__CONTACT__\">__CONTACT__</a></strong>.</p>\n\n<h2>Privacy policy (English summary)</h2>\n<p>Gare-Toi Facile requires no account, uses no advertising cookies or analytics, and sells no data. Favourites, added car parks and settings stay on your device. Your location is used only when you tap \u201cNear me\u201d, with your permission, and is not stored. Searches are sent to public open-data services (IGN G\u00e9oplateforme, OpenStreetMap Overpass) to find nearby places; directions open in Google Maps or Waze only when you choose to.</p>\n<p>Contact: <a href=\"mailto:__CONTACT__\">__CONTACT__</a></p>\n\n<a class=\"back\" href=\"index.html\">\u2190 Retour \u00e0 l'application</a>\n</main>\n</body>\n</html>\n"
+          C=os.environ.get("CONTACT","").strip()
+          assert "@" in C, "Variable CONTACT manquante"
+          P=P.replace("__CONTACT__",C)
+          open("app/politique-confidentialite.html","w",encoding="utf-8",newline="").write(P)
+          s=open("app/sw.js").read();assert "gare-toi-v16" in s;s=s.replace("gare-toi-v16","gare-toi-v17");open("app/sw.js","w",newline="").write(s)
+          print("ok")
           PY
-          python3 build_app.py
-          git init -q -b app-v16
-          git config user.name "gare-toi"
-          git config user.email "gare-toi"
-          git add app
-          git commit -qm "Site v16"
-          B64=$(printf 'x-access-token:%s' "${{ github.token }}" | base64 -w0)
-          git -c http.extraheader="AUTHORIZATION: basic $B64" push -f "https://github.com/${{ github.repository }}.git" app-v16
