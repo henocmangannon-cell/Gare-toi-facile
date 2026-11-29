@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité – Gare-Toi Facile</title>
+<meta name="theme-color" content="#0b4fa8">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* VOICE: clair et honnête, un texte légal lisible par tous.
+   IDEA: une notice officielle d'une page.
+   PICTURE: aucune — le texte, bien posé.
+   COLOUR and TYPE: bandeau bleu de l'app, corps noir sur blanc, police système.
+   LAYOUT: une colonne de 70 caractères. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1424);--ink:light-dark(#0d1b33,#eef3fb);--mute:light-dark(#4a5a75,#a9b6cc);--line:light-dark(#d5deec,#2a3a58);--link:light-dark(#0b4fa8,#8fb8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{background:#0b4fa8;color:#fff;padding:22px max(5vw,16px)}
+header h1{margin:0;font-size:1.6rem;line-height:1.1;max-width:720px;margin-inline:auto}
+header p{margin:4px auto 0;max-width:720px;opacity:.9}
+main{max-width:720px;margin:auto;padding:20px max(5vw,16px) 48px}
+h2{font-size:1.2rem;margin:28px 0 6px}
+a{color:var(--link)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:#0b4fa8;color:#fff;text-decoration:none;font-weight:700;margin-top:24px}
+.muted{color:var(--mute);font-size:.92rem}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+</style>
+</head>
+<body>
+<header><h1>Politique de confidentialité</h1><p>Gare-Toi Facile · mise à jour le 29 novembre 2026</p></header>
+<main>
+<p><strong>En bref :</strong> Gare-Toi Facile ne demande aucun compte, n'utilise aucun cookie publicitaire, aucun outil de mesure d'audience et ne revend aucune donnée. Ce que vous enregistrez (favoris, parkings ajoutés, langue) reste sur votre appareil.</p>
+
+<h2>1. Données stockées sur votre appareil</h2>
+<p>Vos favoris, les parkings que vous ajoutez, la langue choisie et la taille du texte sont gardés uniquement dans la mémoire de votre navigateur ou de l'application. Ils ne sont envoyés à personne. Vous pouvez les effacer à tout moment en supprimant les données du site ou en désinstallant l'application.</p>
+
+<h2>2. Votre position</h2>
+<p>La position n'est utilisée que si vous appuyez sur « Autour de moi », et seulement après votre accord. Elle sert à chercher les lieux proches puis n'est pas conservée. L'application ne suit pas vos déplacements.</p>
+
+<h2>3. Services extérieurs utilisés</h2>
+<p>Pour afficher les résultats, l'application interroge des services publics de données ouvertes. Ces services reçoivent la zone recherchée et, comme pour tout site web, l'adresse IP de votre appareil.</p>
+<table class="stack">
+<thead><tr><th>Service</th><th>À quoi il sert</th><th>Ce qu'il reçoit</th></tr></thead>
+<tbody>
+<tr><td>Géoplateforme de l'IGN (France)</td><td>Trouver une adresse, afficher le fond de carte</td><td>Le texte de l'adresse tapée, la zone de carte affichée</td></tr>
+<tr><td>GitHub Pages (données préparées chaque semaine à partir d'OpenStreetMap)</td><td>Charger rapidement les lieux de la zone</td><td>La zone de carte cherchée</td></tr>
+<tr><td>Serveurs Overpass d'OpenStreetMap</td><td>Trouver parkings, bornes, vélos, transports, toilettes</td><td>Les coordonnées du lieu cherché et le rayon</td></tr>
+<tr><td>Google Fonts, cdnjs (Cloudflare)</td><td>Charger la police d'écriture et la carte</td><td>Une demande technique de fichier</td></tr>
+<tr><td>Google Maps, Waze</td><td>Ouvrir l'itinéraire, seulement si vous appuyez sur le bouton</td><td>La destination choisie</td></tr>
+</tbody>
+</table>
+<p class="muted">Chacun de ces services applique sa propre politique de confidentialité.</p>
+
+<h2>4. Vos droits</h2>
+<p>Conformément au RGPD, vous pouvez demander l'accès, la rectification ou l'effacement de vos données. Comme l'application ne conserve aucune donnée personnelle sur un serveur, il suffit en pratique d'effacer les données de l'application sur votre appareil. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+
+<h2>5. Contact</h2>
+<p>Responsable de l'application : <strong id="contact">Gare-Toi Facile — contact : <a href="mailto:henocmangannon@gmail.com">henocmangannon@gmail.com</a></strong>.</p>
+
+<h2>Privacy policy (English summary)</h2>
+<p>Gare-Toi Facile requires no account, uses no advertising cookies or analytics, and sells no data. Favourites, added car parks and settings stay on your device. Your location is used only when you tap “Near me”, with your permission, and is not stored. Searches are sent to public open-data services (IGN Géoplateforme, OpenStreetMap Overpass) to find nearby places; directions open in Google Maps or Waze only when you choose to.</p>
+<p>Contact: <a href="mailto:henocmangannon@gmail.com">henocmangannon@gmail.com</a></p>
+
+<a class="back" href="index.html">← Retour à l'application</a>
+</main>
+</body>
+</html>

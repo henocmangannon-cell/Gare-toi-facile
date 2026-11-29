@@ -1,0 +1,40 @@
+GARE-TOI FACILE — Mettre l'application en ligne
+=================================================
+
+Le dossier contient tout le site :
+  index.html            l'application
+  manifest.webmanifest  ce qui la rend installable (icône, nom)
+  sw.js                 fonctionnement hors ligne
+  icon.svg              l'icône
+
+1) LE PLUS SIMPLE (gratuit, 2 minutes) : Netlify
+   - Allez sur https://app.netlify.com/drop
+   - Glissez le dossier "app" dans la page.
+   - Le site est en ligne avec une adresse en https.
+   - Pour votre nom de domaine : Netlify > Domain settings > Add custom domain.
+
+2) AVEC VOTRE HÉBERGEUR (OVH, o2switch, Hostinger…)
+   - Envoyez les 4 fichiers dans le dossier "www" (ou "public_html") par FTP
+     ou par le gestionnaire de fichiers de l'hébergeur.
+   - Activez le certificat HTTPS (SSL), souvent gratuit (Let's Encrypt).
+
+IMPORTANT : le site doit être en HTTPS. Sinon, l'installation sur
+téléphone et le bouton « Autour de moi » ne fonctionnent pas.
+
+3) INSTALLER SUR TÉLÉPHONE
+   - Android (Chrome) : bouton « Installer » en haut de l'app,
+     ou menu ⋮ > « Installer l'application ».
+   - iPhone (Safari) : bouton Partager > « Sur l'écran d'accueil ».
+
+SOURCES DE DONNÉES (gratuites, ouvertes)
+   - Lieux : OpenStreetMap, via le service public Overpass.
+   - Adresses : Base Adresse Nationale (IGN / Géoplateforme).
+   - Fond de carte : Plan IGN (Géoplateforme).
+   Si l'application devient très utilisée (des milliers de recherches par
+   jour), prévoyez votre propre serveur Overpass ou un cache, car les
+   serveurs publics limitent le nombre de requêtes.
+
+AMÉLIORER LES DONNÉES
+   Un lieu manque ou est faux ? Tout le monde peut le corriger sur
+   https://www.openstreetmap.org (compte gratuit). La correction apparaît
+   dans l'application en quelques minutes.

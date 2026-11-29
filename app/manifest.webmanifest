@@ -1,0 +1,140 @@
+{
+  "id": "/",
+  "name": "Gare-Toi Facile",
+  "short_name": "Gare-Toi",
+  "description": "Parkings gratuits, places PMR, recharge électrique, vélos et trottinettes, transports avec affluence estimée, toilettes, pharmacies, logement étudiant, aide alimentaire et supermarchés, partout en France. En 5 langues.",
+  "lang": "fr",
+  "dir": "auto",
+  "start_url": "./index.html?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#0b4fa8",
+  "theme_color": "#0b4fa8",
+  "categories": [
+    "navigation",
+    "travel",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/recherche.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Six catégories : parkings, recharge, vélos, trottinettes, transports, toilettes"
+    },
+    {
+      "src": "screenshots/recharge.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Bornes de recharge avec prises et puissance"
+    },
+    {
+      "src": "screenshots/villes.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Règles de stationnement des grandes villes"
+    },
+    {
+      "src": "screenshots/arabe.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Disponible en 5 langues"
+    },
+    {
+      "src": "screenshots/large.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Gare-Toi Facile sur tablette et ordinateur"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Parkings",
+      "url": "./index.html?cat=park",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Recharge électrique",
+      "short_name": "Recharge",
+      "url": "./index.html?cat=charge",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Vélos en libre-service",
+      "short_name": "Vélos",
+      "url": "./index.html?cat=bike",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Pharmacies",
+      "url": "./index.html?cat=pharma",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
+}
