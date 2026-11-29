@@ -1,0 +1,104 @@
+GARE-TOI FACILE — Installer le « serveur de données » (recherches en moins d'une seconde)
+=====================================================================================
+
+LE PRINCIPE
+-----------
+Au lieu d'interroger des serveurs publics saturés à chaque recherche, les
+données de toute la France (outre-mer compris) sont préparées UNE FOIS PAR
+SEMAINE, automatiquement, puis déposées sur Cloudflare en petits fichiers.
+L'application lit seulement les fichiers autour de l'utilisateur :
+résultat en une fraction de seconde.
+
+- GitHub (gratuit) prépare les données chaque lundi.
+- Cloudflare (gratuit) les distribue : les fichiers statiques sont servis
+  gratuitement et sans limite de visites.
+- Coût total : 0 €.
+
+Durée de l'installation : 20 à 30 minutes, une seule fois.
+
+Contenu du dossier :
+  build_tiles.py               le programme qui prépare les données
+  wrangler.toml                le réglage Cloudflare (projet « gare-toi-data »)
+  public/                      la page d'accueil du serveur de données
+  .github/workflows/donnees.yml   l'automatisation hebdomadaire
+
+----------------------------------------------------------------------
+ÉTAPE 1 — Créer un compte GitHub (gratuit)
+----------------------------------------------------------------------
+1. Allez sur https://github.com et cliquez sur « Sign up ».
+2. Suivez les étapes (e-mail, mot de passe, nom d'utilisateur).
+
+----------------------------------------------------------------------
+ÉTAPE 2 — Créer le dépôt et y envoyer les fichiers
+----------------------------------------------------------------------
+1. En haut à droite : « + » > « New repository ».
+2. Repository name : gare-toi-donnees
+3. Cochez « Public » (les minutes d'automatisation sont alors illimitées ;
+   ce sont des données publiques OpenStreetMap, rien de secret).
+4. Cochez « Add a README file », puis « Create repository ».
+5. Sur la page du dépôt : « Add file » > « Upload files ».
+6. Ouvrez le dossier « serveur-donnees » (décompressé) et glissez dans la
+   page TOUT son contenu : build_tiles.py, wrangler.toml, le dossier public
+   et le dossier .github.
+7. En bas : « Commit changes ».
+
+Vérifiez que le fichier .github/workflows/donnees.yml apparaît bien dans
+le dépôt. S'il manque (certains navigateurs ignorent ce dossier) :
+  « Add file » > « Create new file », tapez comme nom
+  .github/workflows/donnees.yml , collez le contenu du fichier
+  donnees.yml (ouvert avec le Bloc-notes), puis « Commit changes ».
+
+----------------------------------------------------------------------
+ÉTAPE 3 — Créer une clé d'accès Cloudflare
+----------------------------------------------------------------------
+1. Dans Cloudflare, en haut à droite : icône de profil > « Profile »
+   > « API Tokens » > « Create Token ».
+2. Choisissez le modèle « Edit Cloudflare Workers » > « Use template ».
+3. Account Resources : votre compte. Zone Resources : « All zones ».
+4. « Continue to summary » > « Create Token ».
+5. COPIEZ la clé affichée (elle ne sera plus jamais montrée).
+6. Notez aussi votre « Account ID » : page « Workers & Pages », colonne de
+   droite (ou dans l'adresse du tableau de bord, la longue suite de
+   lettres et chiffres après dash.cloudflare.com/).
+
+----------------------------------------------------------------------
+ÉTAPE 4 — Donner les clés à GitHub (en secret)
+----------------------------------------------------------------------
+1. Dans votre dépôt GitHub : « Settings » > « Secrets and variables »
+   > « Actions » > « New repository secret ».
+2. Name : CLOUDFLARE_API_TOKEN   |  Secret : la clé de l'étape 3  > Add secret
+3. Recommencez avec :
+   Name : CLOUDFLARE_ACCOUNT_ID  |  Secret : votre Account ID      > Add secret
+
+----------------------------------------------------------------------
+ÉTAPE 5 — Lancer la première préparation
+----------------------------------------------------------------------
+1. Onglet « Actions » du dépôt (si GitHub le demande, cliquez sur
+   « I understand my workflows, go ahead and enable them »).
+2. À gauche : « Construire les données Gare-Toi » > bouton
+   « Run workflow » > « Run workflow ».
+3. Attendez 20 à 40 minutes (téléchargement de la France : 4,8 Go).
+   Une coche verte = réussi. Une croix rouge = cliquez dessus et envoyez
+   une capture à Claude.
+
+Ensuite, c'est automatique : chaque lundi, les données sont mises à jour.
+
+----------------------------------------------------------------------
+ÉTAPE 6 — Vérifier et brancher l'application
+----------------------------------------------------------------------
+1. Dans Cloudflare > Workers & Pages, un projet « gare-toi-data » est
+   apparu. Ouvrez son adresse, en ajoutant /meta.json à la fin, par ex. :
+   https://gare-toi-data.VOTRE-NOM.workers.dev/meta.json
+   Vous devez voir la date et le nombre de lieux par catégorie.
+2. Envoyez cette adresse à Claude : il branchera l'application dessus
+   et vous donnera la nouvelle version à déposer.
+
+----------------------------------------------------------------------
+BON À SAVOIR
+----------------------------------------------------------------------
+- Si le serveur de données ne répond pas, l'application revient
+  automatiquement aux serveurs publics : elle ne tombe jamais en panne.
+- Les données ont au plus une semaine de retard sur OpenStreetMap.
+  Pour une mise à jour immédiate : onglet Actions > « Run workflow ».
+- Licence : les données viennent d'OpenStreetMap (© contributeurs OSM,
+  licence ODbL). La mention est déjà affichée dans l'application.

@@ -1,0 +1,7 @@
+# Gare-Toi Facile — données préparées, servies par Cloudflare (fichiers statiques gratuits)
+name = "gare-toi-data"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+not_found_handling = "none"
