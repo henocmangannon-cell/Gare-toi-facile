@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.workers.henocmangannon.hidden_leaf_9919.twa",
+      "sha256_cert_fingerprints": [
+        "EC:0F:AC:01:36:57:D8:3A:60:6D:F3:B4:80:2F:BC:9C:BE:3A:D6:13:40:D3:90:D0:36:2D:B1:A1:0C:52:16:09"
+      ]
+    }
+  }
+]

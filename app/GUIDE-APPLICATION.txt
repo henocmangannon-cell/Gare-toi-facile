@@ -1,0 +1,81 @@
+GARE-TOI FACILE — Transformer le site en application (Play Store / App Store)
+=============================================================================
+
+Le site est déjà une « Progressive Web App » complète : icônes PNG, icône
+adaptative Android, captures d'écran, raccourcis, mode hors ligne et
+politique de confidentialité. Il est prêt à être emballé en application.
+
+ÉTAPE 0 — Mettre le site en ligne (obligatoire)
+-----------------------------------------------
+Les stores ont besoin d'une adresse publique en HTTPS.
+Suivez MISE-EN-LIGNE.txt (Netlify : 2 minutes, gratuit).
+Puis ouvrez politique-confidentialite.html et remplacez
+« à compléter par l'éditeur » par votre nom et votre adresse e-mail.
+
+ÉTAPE 1 — Tester l'installation directe (gratuit, immédiat)
+-----------------------------------------------------------
+Sur Android, le bouton « Installer » apparaît en haut de l'application.
+Sur iPhone : Safari > Partager > « Sur l'écran d'accueil ».
+Ça suffit déjà pour la diffuser par un lien ou un QR code.
+
+ÉTAPE 2 — Générer l'application Android (Google Play)
+----------------------------------------------------
+1. Allez sur https://www.pwabuilder.com et collez l'adresse de votre site.
+2. Cliquez « Package for stores » > Android > « Generate package ».
+   - Package ID : par exemple fr.votredomaine.garetoi (à ne plus changer).
+   - Gardez « Signing key : New » et CONSERVEZ PRÉCIEUSEMENT le fichier
+     de signature (.keystore) et ses mots de passe. Sans eux, vous ne
+     pourrez jamais mettre à jour l'application.
+3. Vous téléchargez un zip qui contient :
+   - un fichier .aab, à envoyer sur le Play Store ;
+   - un fichier .apk, à installer sur votre téléphone pour tester ;
+   - un fichier assetlinks.json.
+4. Mettez assetlinks.json en ligne dans le dossier « .well-known » de
+   votre site, à l'adresse :
+   https://votredomaine.fr/.well-known/assetlinks.json
+   (sinon une barre d'adresse s'affiche en haut de l'application).
+5. Créez un compte développeur Google Play : 25 $ une seule fois.
+   ATTENTION : avec un compte PERSONNEL récent, Google exige un test fermé
+   avec au moins 12 testeurs pendant 14 jours d'affilée avant la
+   publication publique. Comptez environ 3 semaines.
+   Un compte ORGANISATION (entreprise ou association, avec un numéro
+   D-U-N-S) n'a pas cette obligation.
+6. Dans la Play Console : créez l'application, remplissez la fiche
+   (textes ci-dessous, captures du dossier « screenshots », icône
+   icons/icon-512.png), le lien de la politique de confidentialité, puis
+   envoyez le fichier .aab.
+
+ÉTAPE 3 — iPhone (App Store) : à savoir avant de se lancer
+---------------------------------------------------------
+- Compte Apple Developer : 99 $ par an.
+- PWABuilder fournit un projet iOS, mais il faut un Mac avec Xcode pour
+  le compiler et l'envoyer.
+- Apple refuse souvent les applications qui ne font qu'afficher un site
+  web. Il est conseillé d'ajouter d'abord des fonctions propres à
+  l'iPhone (notifications, widgets…). En attendant, l'installation par
+  Safari (étape 1) fonctionne très bien sur iPhone.
+
+TEXTES POUR LA FICHE DU STORE
+-----------------------------
+Nom : Gare-Toi Facile
+Description courte (80 caractères max) :
+  Parkings, recharge, vélos, transports, pharmacies… partout en France
+Description longue :
+  Gare-Toi Facile vous aide à vous déplacer partout en France, outre-mer
+  compris, quel que soit votre mode de transport :
+  • Parkings : gratuits ou payants, places réservées PMR.
+  • Recharge électrique : prises, puissance, recharge rapide.
+  • Vélos et trottinettes en libre-service : stations proches.
+  • Transports en commun : gares, métro, tram, bus, accessibilité et
+    affluence estimée (Faible / Moyen / Plein).
+  • Toilettes publiques : gratuites, accessibles en fauteuil.
+  • Pharmacies, résidences universitaires, aide alimentaire (Restos du
+    Cœur), supermarchés Carrefour et Lidl.
+  • Règles de stationnement des 10 plus grandes villes et droits liés à
+    la carte mobilité inclusion (CMI).
+  • Carte, favoris, partage, itinéraire en un geste.
+  • En français, anglais, espagnol, portugais et arabe.
+  • Gros texte réglable, contrastes élevés.
+  Sans compte, sans publicité, sans pistage.
+Catégorie : Cartes et navigation
+Classification du contenu : tout public
