@@ -37,3 +37,11 @@ jobs:
           s=open("app/sw.js").read();assert "gare-toi-v16" in s;s=s.replace("gare-toi-v16","gare-toi-v17");open("app/sw.js","w",newline="").write(s)
           print("ok")
           PY
+          python3 build_app.py
+          git init -q -b app-v17
+          git config user.name "gare-toi"
+          git config user.email "gare-toi"
+          git add app
+          git commit -qm "Site v17"
+          B64=$(printf 'x-access-token:%s' "${{ github.token }}" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $B64" push -f "https://github.com/${{ github.repository }}.git" app-v17
